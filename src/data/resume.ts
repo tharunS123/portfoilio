@@ -1,122 +1,82 @@
 export const resumeData = {
   name: "Tharun Kumar Senthilkumar",
-  location: "West Lafayette, IN 47906",
+  location: "Indianapolis, IN",
   email: "tharunsenthilkumar308@gmail.com",
-  github: "https://www.github.com/tharunS123",
-  education: [
+  github: "https://github.com/tharunS123",
+  education: {
+    institution: "Purdue Indianapolis",
+    degree: "B.S. in Computer Science",
+    expectedGraduation: "May 2028",
+  },
+  projects: [
     {
-      institution: "Purdue University, College of Science",
-      location: "West Lafayette, IN",
-      degree: "Bachelor of Science",
-      major: "Computer Science",
-      expectedGraduation: "May 2028",
+      name: "Aster",
+      category: "macOS dictation",
+      problem: "Dictating a sentence shouldn’t mean switching apps or losing your place.",
+      build: "I built Aster for macOS. Hold a shortcut, speak, and release to insert text at your cursor. Transcription runs on-device. Aster doesn’t store recordings.",
+      decision: "Some apps let Aster send text but won’t let it read the field back. I only show “Inserted” when Aster can verify the text landed.",
+      proof: "View release",
+      url: "https://github.com/tharunS123/Aster/releases/latest",
     },
+    {
+      name: "Chief-of-Staff",
+      category: "Agent orchestration",
+      problem: "When several agents share a task, it’s easy to lose track of who owns each step and how to check the result.",
+      build: "I wrote a Claude Code skill that asks questions up front, orders tasks by dependency and gives each specialist a brief.",
+      decision: "I kept implementation with the specialists. The coordinator checks their work against the criteria in each brief before reporting back.",
+      proof: "See example run",
+      url: "https://github.com/tharunS123/Chief-of-Staff#example-run",
+    },
+    {
+      name: "ModelRouter",
+      category: "Model routing",
+      problem: "How do you decide when a prompt needs a more capable model?",
+      build: "I designed a router that tries models in order of cost and moves up when an answer fails a quality check. The current demo is simulated. Production deployment is pending.",
+      decision: "I built the benchmark to record every attempt, including rejected answers and the calls used to judge them. That lets me compare the full route across prompts.",
+      proof: "View methodology",
+      url: "https://github.com/tharunS123/modelrouter#live-routing-and-billing",
+    },
+    {
+      name: "Showbiz",
+      category: "Film & TV discovery",
+      problem: "I wanted one place to find a film, save it for later and remember what I’d already watched.",
+      build: "I built a catalog that lets you search by cast, director, country or language and keep separate watchlists and viewing histories.",
+      decision: "I kept collections tied to the browser so you can start without an account. A local copy survives server restarts, with the trade-off that lists stay on that browser.",
+      proof: "Live demo",
+      url: "https://showbiz-virid-zeta.vercel.app",
+    },
+  ],
+  earlier: [
+    { name: "Easy Chat", detail: "Java socket chat", url: "https://github.com/tharunS123/Easy-Chat" },
+    { name: "Signalist", detail: "Market data and news", url: "https://github.com/tharunS123/stockapp" },
+    { name: "Swole Leveling", detail: "Fitness tracker built at HACKINDY", url: null },
   ],
   experience: [
     {
-      organization: "The Data Mine – Purdue University",
-      location: "Indianapolis, IN",
-      roles: [
-        {
-          title: "Undergraduate Student Researcher",
-          client: "Corteva Agriscience",
-          startDate: null,
-          endDate: null,
-          description:
-            "Developed an industry-focused chatbot using LangGraph, FastAPI, React/TypeScript, and OpenAI APIs. Built a retrieval pipeline that searched internal data using vector embeddings and returned relevant context for answer generation, while leveraging OpenAI to format responses into user-friendly outputs. Contributed to both backend and frontend development to deliver a full-stack application.",
-          techStack: [
-            "LangGraph",
-            "FastAPI",
-            "React",
-            "TypeScript",
-            "OpenAI APIs",
-            "Vector Embeddings",
-          ],
-        },
-        {
-          title: "Undergraduate Data Science Researcher",
-          client: "Dream Center Indianapolis",
-          startDate: "Aug 2025",
-          endDate: "Dec 2025",
-          description:
-            "Collaborated and analyzed program data for the Building Pathways to Prosperity initiative to measure its effectiveness in moving single mothers and ALICE families toward self-sufficiency. Highlighted the economic and social benefits of the program, including reduced reliance on government aid and long-term community impact.",
-          techStack: ["Data Analysis", "Impact Research", "Data Visualization"],
-        },
-      ],
+      client: "Corteva Agriscience",
+      role: "Undergraduate Student Researcher",
+      description: "I built a retrieval pipeline for a chatbot that searches internal data using vector embeddings. I connected the retrieved context to the language model and worked on the FastAPI backend and React interface.",
+    },
+    {
+      client: "Dream Center Indianapolis",
+      role: "Undergraduate Data Science Researcher",
+      dates: "Aug 2025 – Dec 2025",
+      description: "I analyzed data from Building Pathways to Prosperity to study how the program helped single mothers and families work toward financial independence.",
     },
   ],
-  projects: [
-    {
-      name: "Easy Chat",
-      association: "Purdue University – CS180",
-      description:
-        "A Java-based social networking application allowing users to interact with friends, create posts, and manage profiles. Uses a Client-Server architecture with Socket programming for communication.",
-      techStack: ["Java", "Socket Programming", "Client-Server Architecture"],
-      github: "https://www.github.com/tharunS123/Easy-Chat",
-      icon: "💬",
-      color: "cyan" as const,
-    },
-    {
-      name: "Signalist",
-      association: "Personal Project",
-      description:
-        "Web application providing users with a personalized and insightful view of the stock market. Delivers real-time market data, personalized news, and user-specific investment insights.",
-      techStack: ["Next.js", "React", "Tailwind CSS", "AI"],
-      github: "https://github.com/tharunS123/stockapp",
-      icon: "📈",
-      color: "purple" as const,
-    },
-    {
-      name: "Swole Leveling",
-      association: "HACKINDY Hackathon",
-      description:
-        "A gamified fitness app inspired by Solo Leveling. Features a rep-tracking XP system, interactive body-part exercise diagram, and an API-based workout library complete with animated GIF demonstrations.",
-      techStack: ["Ionic", "React", "TypeScript"],
-      github: null,
-      icon: "💪",
-      color: "pink" as const,
-    },
+  skills: [
+    { title: "Retrieval & routing", detail: "LangGraph and FastAPI for the Corteva chatbot. Python for ModelRouter’s routing and evaluation logic." },
+    { title: "Interfaces", detail: "React and TypeScript for Showbiz’s search filters, title details and watchlists." },
+    { title: "Data storage", detail: "SQLite for Showbiz’s local catalog and viewing history. PostgreSQL for ModelRouter’s account and usage schema." },
   ],
-  leadership: [
+  community: [
     {
-      organization: "HACKINDY Hackathon — CS Indy Club",
-      role: "Co-Developer",
-      project: "Swole Leveling",
-      description:
-        "Co-developed a fitness app inspired by Solo Leveling. Built a rep-tracking XP system, body-part exercise diagram, and integrated an API-based workout library with GIFs.",
-      techStack: ["Ionic", "React", "TypeScript"],
+      title: "FRC Team 2338 · Gear it Forward",
+      detail: "As software captain, I led robot programming with WPILib and Limelight, trained new members and helped nearby teams prepare through mock matches.",
     },
     {
-      organization: "FRC Team 2338 — Gear it Forward",
-      role: "Software Captain",
-      project: "FIRST Robotics Competition",
-      description:
-        "Led the software sub-team, programming the competition robot using WPILib and Limelight for Vision processing. Planned training and events for new team members.",
-      techStack: ["WPILib", "Limelight", "Leadership"],
-    },
-  ],
-  skills: {
-    languages: ["Java", "Python", "C", "TypeScript", "JavaScript"],
-    frameworks: ["React.js", "Next.js", "Angular", "FastAPI", "Ionic"],
-    cloud: ["Azure", "LangGraph", "OpenAI APIs", "Git"],
-    domains: ["Full Stack Dev", "Data Visualization", "Project Mgmt", "AI/ML"],
-  },
-  volunteerism: [
-    {
-      organization: "Gear it Forward — FIRST Robotics Team 2338",
-      hours: 15,
-      description:
-        "Outreach events and WOW week, helping nearby teams with robot building and mock matches.",
-      icon: "🤖",
-    },
-    {
-      organization: "National Tech Honors Society (NTHS)",
-      hours: 10,
-      description:
-        "Volunteered over the course of 2 academic years supporting tech education initiatives.",
-      icon: "🏅",
+      title: "NTHS",
+      detail: "I volunteered with the honor society to support technology education over two school years.",
     },
   ],
 };
-
-export type ResumeData = typeof resumeData;

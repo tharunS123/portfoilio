@@ -1,48 +1,27 @@
 import type { Metadata } from "next";
-import {
-  Archivo,
-  Bodoni_Moda,
-  Instrument_Sans,
-  JetBrains_Mono,
-  Shantell_Sans,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const archivo = Archivo({
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
   variable: "--font-archivo",
-  subsets: ["latin"],
-  display: "swap",
+  weight: "100 900",
 });
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans.woff2",
   variable: "--font-instrument",
-  subsets: ["latin"],
-  display: "swap",
+  weight: "400 700",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
   variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const shantellSans = Shantell_Sans({
-  variable: "--font-shantell",
-  subsets: ["latin"],
-  display: "swap",
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {
-  // Assumes the Vercel project is named `tharun`, which claims this URL.
-  // Change here if the project is named something else.
-  metadataBase: new URL("https://tharun.vercel.app"),
+  metadataBase: new URL("https://portfoilio-dun.vercel.app/"),
   title: "Tharun Kumar Senthilkumar — Portfolio",
   description:
     "Portfolio of Tharun Kumar Senthilkumar — Full-Stack Developer, Data Science Researcher, CS @ Purdue University",
@@ -72,7 +51,7 @@ export default function RootLayout({
       // Next 16 no longer overrides scroll-behavior during navigation;
       // this opts back in so the anchor nav stays smooth.
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${bodoni.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${shantellSans.variable} antialiased`}
+      className={`${archivo.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="min-h-screen">{children}</body>
     </html>
