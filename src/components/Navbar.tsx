@@ -1,138 +1,86 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Close, Menu } from "./icons";
-import { scrollToSection, scrollToTop } from "@/lib/scroll";
+import { useEffect, useRef, useState } from "react";
+import { Close, Menu } from "./icons";
 
-// Order mirrors the section order: proof of work first.
 const links = [
+  { href: "#projects", label: "Work" },
   { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
   { href: "#about", label: "About" },
-  { href: "#leadership", label: "Leadership" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      const sections = document.querySelectorAll("section[id]");
+    const sections = links.map(({ href }) => document.querySelector(href));
+    function update() {
       let current = "";
-      sections.forEach((s) => {
-        if (window.scrollY >= (s as HTMLElement).offsetTop - 100) {
-          current = s.id;
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          current = links[index].href;
         }
       });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = "#contact";
+      }
       setActive(current);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollTo = (href: string) => {
-    setOpen(false);
-    scrollToSection(href);
-  };
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-1000 transition-colors duration-300 ${
-        scrolled ? "material scroll-edge" : ""
-      }`}
+      aria-label="Main"
+      className="site-nav"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
     >
-      <div className="shell flex h-[72px] items-center justify-between md:h-22">
-        {/* Wordmark */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToTop();
-          }}
-          className="pressable flex min-h-11 items-center gap-3 no-underline"
-        >
-          <span className="flex size-[34px] items-center justify-center border-[1.5px] border-aqua">
-            <span className="font-display text-[17px] font-black tracking-tight text-aqua">
-              T
-            </span>
-          </span>
-          <span className="font-display text-[17px] font-extrabold tracking-[0.02em] text-paper">
-            THARUN<span className="text-aqua">.</span>
-          </span>
+      <div className="shell flex h-full items-center justify-between">
+        <a href="#hero" aria-label="Tharun, back to top" className="brand" onClick={() => setOpen(false)}>
+          <svg viewBox="0 0 44 32" width="42" height="32" aria-hidden="true" fill="currentColor">
+            <path d="M4 2H28L24 9H17L17 30H10V9H0Z M21 13L28 2V15L36 2H44L34 17L43 30H34L28 20V30H21Z" />
+          </svg>
+          Tharun
         </a>
-
-        {/* Desktop links */}
-        <div className="hidden items-center gap-9.5 md:flex">
-          {links.map(({ href, label }) => (
-            <button
-              key={href}
-              onClick={() => scrollTo(href)}
-              className={`pressable cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.14em] hover:text-aqua ${
-                active === href.slice(1) ? "text-aqua" : "text-pale/58"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-          <button
-            onClick={() => scrollTo("#contact")}
-            className="btn btn-sm bg-aqua text-ink hover:bg-paper"
-          >
-            Let&apos;s Talk
-            <ArrowUpRight />
-          </button>
-        </div>
-
-        {/* Mobile toggle */}
         <button
-          onClick={() => setOpen(!open)}
+          ref={toggle}
+          type="button"
+          className="grid size-11 cursor-pointer place-items-center md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-controls="navigation"
           aria-expanded={open}
-          className="pressable flex size-11.5 cursor-pointer items-center justify-center border border-aqua/25 text-pale md:hidden"
+          onClick={() => setOpen(!open)}
         >
-          {open ? <Close /> : <Menu />}
+          {open ? <Close size={23} /> : <Menu size={23} />}
         </button>
-      </div>
-
-      {/* Mobile sheet. Kept mounted and collapsed rather than conditionally
-          rendered, so it enters and exits along the same path instead of
-          appearing instantly. The surface materializes — blur and scale move
-          together with opacity — so it reads as glass arriving, not a fade. */}
-      <div
-        inert={!open || undefined}
-        className={`material absolute inset-x-0 top-full origin-top overflow-hidden transition-[opacity,transform,filter] duration-300 ease-out md:hidden ${
-          open
-            ? "pointer-events-auto scale-y-100 opacity-100 blur-none"
-            : "pointer-events-none -translate-y-1 scale-y-95 opacity-0 blur-sm"
-        }`}
-      >
-        <div className="shell flex flex-col py-2">
+        <div id="navigation" className={`nav-links ${open ? "flex" : "hidden"} md:flex`}>
           {links.map(({ href, label }) => (
-            <button
+            <a
               key={href}
-              onClick={() => scrollTo(href)}
-              tabIndex={open ? 0 : -1}
-              className={`pressable flex h-13 cursor-pointer items-center border-b border-aqua/8 text-left font-mono text-xs uppercase tracking-[0.16em] ${
-                active === href.slice(1) ? "text-aqua" : "text-pale/70"
-              }`}
+              href={href}
+              aria-current={active === href ? "location" : undefined}
+              onClick={() => setOpen(false)}
             >
               {label}
-            </button>
+            </a>
           ))}
-          <button
-            onClick={() => scrollTo("#contact")}
-            tabIndex={open ? 0 : -1}
-            className="btn btn-md mt-4 mb-3 justify-center bg-aqua text-ink"
-          >
-            Let&apos;s Talk
-            <ArrowUpRight />
-          </button>
         </div>
       </div>
     </nav>
