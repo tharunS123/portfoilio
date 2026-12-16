@@ -2,6 +2,8 @@ export const resumeData = {
   name: "Tharun Kumar Senthilkumar",
   location: "Indianapolis, IN",
   email: "tharunsenthilkumar308@gmail.com",
+  linkedin: "https://www.linkedin.com/in/tharun-kumar-senthilkumar",
+  resume: "/Resume.pdf",
   github: "https://github.com/tharunS123",
   education: {
     institution: "Purdue Indianapolis",
@@ -12,6 +14,9 @@ export const resumeData = {
     {
       name: "Aster",
       category: "macOS dictation",
+      tech: "Swift · macOS · Whisper",
+      image: "/projects/aster.webp",
+      alt: "Aster onboarding and the Inserted confirmation after dictation.",
       problem: "Dictating a sentence shouldn’t mean switching apps or losing your place.",
       build: "I built Aster for macOS. Hold a shortcut, speak, and release to insert text at your cursor. Transcription runs on-device. Aster doesn’t store recordings.",
       decision: "Some apps let Aster send text but won’t let it read the field back. I only show “Inserted” when Aster can verify the text landed.",
@@ -21,6 +26,9 @@ export const resumeData = {
     {
       name: "Chief-of-Staff",
       category: "Agent orchestration",
+      tech: "Claude Code · Markdown",
+      image: "/projects/chief-of-staff.webp",
+      alt: "Chief-of-Staff asks who creates a workspace and whether invitations are required. The operator answers both questions.",
       problem: "When several agents share a task, it’s easy to lose track of who owns each step and how to check the result.",
       build: "I wrote a Claude Code skill that asks questions up front, orders tasks by dependency and gives each specialist a brief.",
       decision: "I kept implementation with the specialists. The coordinator checks their work against the criteria in each brief before reporting back.",
@@ -30,6 +38,9 @@ export const resumeData = {
     {
       name: "ModelRouter",
       category: "Model routing",
+      tech: "Python · FastAPI · PostgreSQL",
+      image: "/projects/modelrouter.webp",
+      alt: "ModelRouter’s simulated dashboard showing two routing attempts for a JSON extraction prompt.",
       problem: "How do you decide when a prompt needs a more capable model?",
       build: "I designed a router that tries models in order of cost and moves up when an answer fails a quality check. The current demo is simulated. Production deployment is pending.",
       decision: "I built the benchmark to record every attempt, including rejected answers and the calls used to judge them. That lets me compare the full route across prompts.",
@@ -39,6 +50,9 @@ export const resumeData = {
     {
       name: "Showbiz",
       category: "Film & TV discovery",
+      tech: "React · TypeScript · SQLite",
+      image: "/projects/showbiz.webp",
+      alt: "Showbiz catalog with filters above Dune: Part Two, Past Lives and Oppenheimer.",
       problem: "I wanted one place to find a film, save it for later and remember what I’d already watched.",
       build: "I built a catalog that lets you search by cast, director, country or language and keep separate watchlists and viewing histories.",
       decision: "I kept collections tied to the browser so you can start without an account. A local copy survives server restarts, with the trade-off that lists stay on that browser.",
@@ -65,7 +79,9 @@ export const resumeData = {
     },
   ],
   skills: [
-    { title: "Retrieval & routing", detail: "LangGraph and FastAPI for the Corteva chatbot. Python for ModelRouter’s routing and evaluation logic." },
+    { title: "Swift & macOS", detail: "I built Aster in Swift to transcribe speech on-device and insert text at the cursor." },
+    { title: "Agent orchestration", detail: "In Chief-of-Staff, I use Claude Code to order tasks, brief specialists and check their work." },
+    { title: "Retrieval & routing", detail: "LangGraph and FastAPI for the Corteva chatbot. Python for ModelRouter’s benchmarks." },
     { title: "Interfaces", detail: "React and TypeScript for Showbiz’s search filters, title details and watchlists." },
     { title: "Data storage", detail: "SQLite for Showbiz’s local catalog and viewing history. PostgreSQL for ModelRouter’s account and usage schema." },
   ],

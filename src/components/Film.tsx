@@ -3,16 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-// Fill each source only after the matching still and motion have been approved.
-type FilmSource = { poster: string; video?: string };
-const films: Record<"hero" | "aster" | "closing", FilmSource> = {
-  hero: { poster: "/contours.webp" },
-  aster: { poster: "/waveform.webp" },
-  closing: { poster: "/closing.webp" },
+type FilmProps = {
+  slot: "hero" | "aster" | "closing";
+  poster: string;
+  alt?: string;
+  video?: string;
 };
 
-export default function Film({ slot }: { slot: keyof typeof films }) {
-  const { poster, video } = films[slot];
+export default function Film({ slot, poster, alt = "", video }: FilmProps) {
   const player = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -58,9 +56,10 @@ export default function Film({ slot }: { slot: keyof typeof films }) {
     <div className={`film film-${slot}`}>
       <Image
         src={poster}
-        alt=""
+        alt={alt}
         fill
-        sizes={slot === "aster" ? "(min-width: 1024px) 45vw, 100vw" : "100vw"}
+        unoptimized={slot === "aster"}
+        sizes={slot === "aster" ? undefined : "100vw"}
         loading={hero ? "eager" : "lazy"}
         fetchPriority={hero ? "high" : "auto"}
       />

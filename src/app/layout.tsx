@@ -20,24 +20,23 @@ const jetbrainsMono = localFont({
   weight: "100 800",
 });
 
+const title = "Tharun Kumar Senthilkumar — Software & AI";
+const description =
+  "I build tools for on-device dictation, AI workflows and model routing. I study computer science at Purdue Indianapolis and graduate in May 2028.";
+const image = {
+  url: "/storm-teal.png",
+  width: 1200,
+  height: 630,
+  alt: "Tharun Kumar Senthilkumar — Software & AI, Purdue Indianapolis",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfoilio-dun.vercel.app/"),
-  title: "Tharun Kumar Senthilkumar — Portfolio",
-  description:
-    "Portfolio of Tharun Kumar Senthilkumar — Full-Stack Developer, Data Science Researcher, CS @ Purdue University",
-  keywords: [
-    "Tharun Kumar",
-    "Purdue",
-    "Computer Science",
-    "Full Stack Developer",
-    "Portfolio",
-  ],
-  openGraph: {
-    title: "Tharun Kumar Senthilkumar — Portfolio",
-    description:
-      "Full-Stack Developer & Data Science Researcher at Purdue University",
-    type: "website",
-  },
+  title,
+  description,
+  keywords: ["Tharun Kumar Senthilkumar", "Purdue Indianapolis", "Computer Science", "Software", "AI", "Portfolio"],
+  openGraph: { title, description, type: "website", images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export default function RootLayout({

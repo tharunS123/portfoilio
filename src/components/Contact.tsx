@@ -3,22 +3,25 @@ import Film from "./Film";
 import { ArrowUpRight, GitHub } from "./icons";
 
 export default function Contact() {
-  const { email, github, name } = resumeData;
+  const { email, github, linkedin, name, resume } = resumeData;
   return (
     <section id="contact" className="relative isolate bg-ink">
-      <Film slot="closing" />
+      <Film poster="/closing.webp" slot="closing" />
       <div className="shell">
         <div className="py-24 md:py-36">
-          <p className="label mb-7 max-w-lg text-aqua">
-            Seeking Summer 2027 software &amp; AI internships and co-ops
-          </p>
           <h2>Get in touch<span className="text-aqua">.</span></h2>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:gap-x-10">
             <a href={`mailto:${email}`} className="text-link">
               {email} <ArrowUpRight size={17} />
             </a>
+            <a href={resume} className="text-link" target="_blank" rel="noopener noreferrer">
+              Résumé (PDF) <ArrowUpRight size={15} />
+            </a>
+            <a href={linkedin} className="text-link" target="_blank" rel="noopener noreferrer">
+              LinkedIn <ArrowUpRight size={15} />
+            </a>
             <a className="text-link" href={github} target="_blank" rel="noopener noreferrer">
-              <GitHub size={18} /> GitHub <ArrowUpRight size={15} />
+              <GitHub size={18} className="hidden sm:block" /> GitHub <ArrowUpRight size={15} />
             </a>
           </div>
         </div>

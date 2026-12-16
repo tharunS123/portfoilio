@@ -31,11 +31,11 @@ Archivo sets the display type, Instrument Sans sets body copy and navigation, an
 
 ## Editing the portfolio
 
-- Update the profile, project links, case studies, experience, skills and community entries in [resume.ts](src/data/resume.ts). Each featured project includes a problem, implementation, design decision and proof link.
+- Update the profile, project links, case studies, experience, skills and community entries in [resume.ts](src/data/resume.ts). Each solo project includes its stack, problem, implementation, design decision, proof link and a capture from `public/projects`.
 - Change the page order in [page.tsx](src/app/page.tsx) and the matching anchors in [Navbar.tsx](src/components/Navbar.tsx).
 - Adjust the theme, typography and responsive layout in [globals.css](src/app/globals.css). The navigation uses a vector monogram. The standalone logo is [primary-logo.png](public/primary-logo.png).
-- The three media slots in [Film.tsx](src/components/Film.tsx) currently use static posters. Hero and closing use contours. Aster uses a waveform. Set the matching poster and video paths there when approved files are available. The hero repeats, and the two lower clips play once per visit to their section. Small screens and reduced-motion users get posters.
-- [Reveal.tsx](src/components/Reveal.tsx) uses a single 480 ms ease-out transition with 70 ms between grouped items. Reduced motion keeps the content stationary.
+- The three media slots in [Film.tsx](src/components/Film.tsx) currently use static posters. Hero and closing use contours. Aster pairs its onboarding screen with its insertion confirmation. Pass the optional `video` prop to each Film instance only after approval. The hero repeats, and the two lower clips play once per visit to their section. Small screens and reduced-motion users get posters.
+- [Reveal.tsx](src/components/Reveal.tsx) uses a single 480 ms ease-out transition with 70 ms between grouped items. The hero enters once in 690 ms. Reduced motion keeps the content stationary.
 
 ## 📄 License
 

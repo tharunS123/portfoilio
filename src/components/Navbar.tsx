@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Close, Menu } from "./icons";
+import { Close, Menu } from "./icons";
 
 const links = [
   { href: "#projects", label: "Work" },
@@ -79,7 +79,6 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               {label}
-              {href === "#contact" && <ArrowUpRight size={16} />}
             </a>
           ))}
         </div>

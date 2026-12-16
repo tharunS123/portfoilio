@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { resumeData } from "@/data/resume";
 import Film from "./Film";
 import Reveal from "./Reveal";
@@ -12,17 +13,10 @@ export default function Projects() {
           <Reveal key={project.name} delay={(index % 2) * 70}>
             <article className={index === 0 ? "case flagship" : "case"}>
               <header>
-                <p className="label text-aqua-deep">{project.category}</p>
                 <h3>{project.name}</h3>
+                <p className="label mt-3 text-aqua-deep">{project.category} · Solo build</p>
+                <p className="mt-1 font-medium">{project.tech}</p>
               </header>
-              <div className="case-story">
-                <p>{project.problem}</p>
-                <p>{project.build}</p>
-              </div>
-              <div className="case-decision">
-                <h4 className="label text-aqua-deep">Design decision</h4>
-                <p>{project.decision}</p>
-              </div>
               <a
                 href={project.url}
                 aria-label={`${project.proof} for ${project.name}`}
@@ -32,7 +26,21 @@ export default function Projects() {
               >
                 {project.proof} <ArrowUpRight size={17} />
               </a>
-              {index === 0 && <Film slot="aster" />}
+              <div className="case-media">
+                {project.name === "Aster" ? (
+                  <Film slot="aster" poster={project.image} alt={project.alt} />
+                ) : (
+                  <Image src={project.image} alt={project.alt} fill unoptimized />
+                )}
+              </div>
+              <div className="case-story">
+                <p>{project.problem}</p>
+                <p>{project.build}</p>
+              </div>
+              <div className="case-decision">
+                <h4 className="label text-aqua-deep">Design decision</h4>
+                <p>{project.decision}</p>
+              </div>
             </article>
           </Reveal>
         ))}
