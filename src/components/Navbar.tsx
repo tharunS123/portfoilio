@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Close, Menu } from "./icons";
-import { scrollToSection, scrollToTop } from "@/lib/scroll";
+import { profile } from "@/data/resume";
+import { Close, Menu } from "./icons";
 
-// Order mirrors the section order: proof of work first.
+// Named for what each section holds, in page order.
 const links = [
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#about", label: "About" },
-  { href: "#leadership", label: "Leadership" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "background", label: "Background" },
 ];
 
 export default function Navbar() {
@@ -19,122 +18,109 @@ export default function Navbar() {
   const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      const sections = document.querySelectorAll("section[id]");
-      let current = "";
-      sections.forEach((s) => {
-        if (window.scrollY >= (s as HTMLElement).offsetTop - 100) {
-          current = s.id;
-        }
-      });
-      setActive(current);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    // Wayfinding: highlight the section that fills the middle of the screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
   }, []);
 
-  const scrollTo = (href: string) => {
-    setOpen(false);
-    scrollToSection(href);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed inset-x-0 top-0 z-1000 transition-colors duration-300 ${
-        scrolled ? "material scroll-edge" : ""
-      }`}
+    <header
+      className={`material fixed inset-x-0 top-0 z-50 ${scrolled || open ? "scroll-edge" : ""}`}
     >
-      <div className="shell flex h-[72px] items-center justify-between md:h-22">
-        {/* Wordmark */}
+      <nav aria-label="Main" className="shell flex h-12 items-center justify-between">
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToTop();
-          }}
-          className="pressable flex min-h-11 items-center gap-3 no-underline"
+          href="#top"
+          onClick={() => setOpen(false)}
+          className="text-[0.9375rem] font-semibold tracking-[-0.016em] text-fg no-underline active:opacity-60"
         >
-          <span className="flex size-[34px] items-center justify-center border-[1.5px] border-aqua">
-            <span className="font-display text-[17px] font-black tracking-tight text-aqua">
-              T
-            </span>
-          </span>
-          <span className="font-display text-[17px] font-extrabold tracking-[0.02em] text-paper">
-            THARUN<span className="text-aqua">.</span>
-          </span>
+          <span className="sm:hidden">{profile.shortName}</span>
+          <span className="hidden sm:inline">{profile.name}</span>
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-9.5 md:flex">
-          {links.map(({ href, label }) => (
-            <button
-              key={href}
-              onClick={() => scrollTo(href)}
-              className={`pressable cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.14em] hover:text-aqua ${
-                active === href.slice(1) ? "text-aqua" : "text-pale/58"
-              }`}
-            >
-              {label}
-            </button>
+        <ul className="hidden items-center gap-7 md:flex">
+          {links.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={`t-caption no-underline transition-colors hover:text-fg active:opacity-60 ${
+                  active === id ? "text-fg" : "text-fg-2"
+                }`}
+              >
+                {label}
+              </a>
+            </li>
           ))}
-          <button
-            onClick={() => scrollTo("#contact")}
-            className="btn btn-sm bg-aqua text-ink hover:bg-paper"
-          >
-            Let&apos;s Talk
-            <ArrowUpRight />
-          </button>
-        </div>
+          <li>
+            <a
+              href="#contact"
+              className="btn btn-primary btn-sm"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setOpen(!open)}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="pressable flex size-11.5 cursor-pointer items-center justify-center border border-aqua/25 text-pale md:hidden"
+          aria-controls="mobile-menu"
+          className="-mr-2 flex size-11 items-center justify-center text-fg active:opacity-60 md:hidden"
         >
           {open ? <Close /> : <Menu />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile sheet. Kept mounted and collapsed rather than conditionally
-          rendered, so it enters and exits along the same path instead of
-          appearing instantly. The surface materializes — blur and scale move
-          together with opacity — so it reads as glass arriving, not a fade. */}
+      {/* Mobile sheet: grows down from the bar that opened it and leaves the
+          same way, so enter and exit share one path. */}
       <div
+        id="mobile-menu"
         inert={!open || undefined}
-        className={`material absolute inset-x-0 top-full origin-top overflow-hidden transition-[opacity,transform,filter] duration-300 ease-out md:hidden ${
-          open
-            ? "pointer-events-auto scale-y-100 opacity-100 blur-none"
-            : "pointer-events-none -translate-y-1 scale-y-95 opacity-0 blur-sm"
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="shell flex flex-col py-2">
-          {links.map(({ href, label }) => (
-            <button
-              key={href}
-              onClick={() => scrollTo(href)}
-              tabIndex={open ? 0 : -1}
-              className={`pressable flex h-13 cursor-pointer items-center border-b border-aqua/8 text-left font-mono text-xs uppercase tracking-[0.16em] ${
-                active === href.slice(1) ? "text-aqua" : "text-pale/70"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-          <button
-            onClick={() => scrollTo("#contact")}
-            tabIndex={open ? 0 : -1}
-            className="btn btn-md mt-4 mb-3 justify-center bg-aqua text-ink"
-          >
-            Let&apos;s Talk
-            <ArrowUpRight />
-          </button>
+        <div className="overflow-hidden">
+          <ul className="shell pt-2 pb-6">
+            {[...links, { id: "contact", label: "Contact" }].map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center border-b border-line text-[1.0625rem] font-medium text-fg no-underline active:opacity-60"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }

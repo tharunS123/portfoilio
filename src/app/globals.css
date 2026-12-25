@@ -1,47 +1,58 @@
 @import "tailwindcss";
 
 /* ============================================
-   TAILWIND v4 THEME — "Storm Teal, editorial"
-   Palette sampled from assets/reference/color palette.jpg
+   TOKENS
+   One neutral palette, one accent, light and dark.
+   The page follows the system appearance; colors are semantic so every
+   component works in both without a second set of classes.
    ============================================ */
-@theme {
-  /* Grounds */
-  --color-ink: #041421;
-  --color-deep: #042630;
-  --color-paper: #eceeed;
-
-  /* Accent */
-  --color-aqua: #86b9b0;
-  --color-aqua-deep: #2d6a63;
-
-  /* Text */
-  --color-pale: #d0d6d6;
-  /* Muted text. The raw #4c7273 swatch only reaches 3.5:1 on ink and
-     3.0:1 on deep — below the WCAG AA 4.5:1 floor for small text — so
-     muted copy runs on these instead: 5.7:1 / 4.9:1 on dark, 5.7:1 on paper. */
-  --color-muted: #6f9694;
-  --color-muted-ink: #3f6263;
-
-  /* Type */
-  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-bodoni), Didot, "Times New Roman", serif;
-  --font-sans: var(--font-instrument), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
-  --font-hand: var(--font-shantell), "Bradley Hand", "Segoe Print", cursive;
-
-  /* Motion */
-  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
-  --animate-caret: caret 1s step-end infinite;
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --card: #ffffff;
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73; /* 5.0:1 on white, 4.6:1 on #f5f5f7 */
+  --line: rgb(0 0 0 / 0.1);
+  --accent: #0066cc; /* 5.6:1 on white */
+  --accent-fill: #0071e3;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --chrome: rgb(255 255 255 / 0.72);
+  color-scheme: light dark;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(134, 185, 176, 0.18); }
-  50%      { box-shadow: 0 0 0 7px rgba(134, 185, 176, 0.06); }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-alt: #101012;
+    --card: #1c1c1e;
+    --fg: #f5f5f7;
+    --fg-2: #a1a1a6; /* 7.9:1 on black, 6.6:1 on #1c1c1e */
+    --line: rgb(255 255 255 / 0.14);
+    --accent: #2997ff;
+    --accent-fill: #0071e3;
+    --on-accent: #ffffff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+    --chrome: rgb(22 22 23 / 0.72);
+  }
 }
 
-@keyframes caret {
-  0%, 50%   { opacity: 1; }
-  50.1%, 100% { opacity: 0; }
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+
+  /* System font first: SF Pro on Apple devices, Inter everywhere else. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ============================================
@@ -49,178 +60,212 @@
    ============================================ */
 html {
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-aqua-deep) var(--color-deep);
+  -webkit-text-size-adjust: 100%;
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-deep); }
-::-webkit-scrollbar-thumb { background: var(--color-aqua-deep); }
-
 body {
-  background: var(--color-ink);
-  color: var(--color-pale);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px, the iOS/macOS body size */
+  line-height: 1.5;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
 }
 
 ::selection {
-  background: var(--color-aqua);
-  color: var(--color-ink);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-aqua);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-section { position: relative; }
+section[id] {
+  scroll-margin-top: 3rem;
+}
 
 @layer components {
-  /* ============================================
-     TYPE PRIMITIVES
-     Section headings share one scale across every band.
-     ============================================ */
-  .h2-display {
-    font-family: var(--font-display);
-    font-size: clamp(2.4rem, 4.6vw, 4.125rem); /* → 66px */
-    font-weight: 900;
-    line-height: 0.94;
-    letter-spacing: -0.028em;
-    text-transform: uppercase;
-  }
-
-  .h2-accent {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-  }
-
-  /* Section vertical rhythm: 104 top / 112 bottom at desktop. */
-  .band {
-    padding-block: clamp(4rem, 7vw, 6.5rem) clamp(4.5rem, 7.5vw, 7rem);
-  }
-
+  /* ---------- Layout ---------- */
   .shell {
-    max-width: 1440px;
+    width: 100%;
+    max-width: 71.25rem; /* 1140px */
     margin-inline: auto;
-    padding-inline: clamp(1.5rem, 5.5vw, 5rem);
+    padding-inline: clamp(1.25rem, 5vw, 2.5rem);
   }
 
-  /* Button tiers — sm 12/20 · md 15/26 · lg 18/40 */
+  .band {
+    padding-block: clamp(5rem, 10vw, 8.5rem);
+  }
+
+  /* ---------- Type ----------
+     Tracking tightens as size grows; leading tightens with it. */
+  .t-display {
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .t-section {
+    font-size: clamp(2.125rem, 5vw, 3.5rem);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .t-title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .t-headline {
+    font-size: 1.3125rem; /* 21px */
+    line-height: 1.24;
+    letter-spacing: -0.018em;
+    font-weight: 600;
+  }
+  .t-lead {
+    font-size: clamp(1.1875rem, 2vw, 1.5rem);
+    line-height: 1.38;
+    letter-spacing: -0.016em;
+    font-weight: 500;
+  }
+  .t-caption {
+    font-size: 0.8125rem; /* 13px */
+    line-height: 1.38;
+    letter-spacing: -0.003em;
+  }
+
+  /* ---------- Buttons ----------
+     Pills, like the system. Press feedback fires on pointer-down. */
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5625rem;
-    border-radius: 2px;
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem; /* 44pt hit target */
+    padding: 0.6875rem 1.375rem;
+    border-radius: 980px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease-out-soft);
   }
-  /* Hover lift only where a real pointer exists — on touch, :hover sticks
-     after the tap and leaves the button visually stuck in a lifted state. */
-  @media (hover: hover) {
-    .btn:hover { transform: translateY(-1px); }
-  }
-  /* Feedback on press, not on release. This is the whole interaction on a
-     phone, where :hover never fires — without it every button feels dead
-     until the page starts scrolling. */
   .btn:active {
     transform: scale(0.97);
-    transition-duration: 100ms;
+    transition-duration: 80ms;
   }
-  .btn-sm { padding: 0.75rem 1.25rem;  font-size: 0.75rem; }
-  .btn-md { padding: 0.9375rem 1.625rem; font-size: 0.78125rem; }
-  .btn-lg { padding: 1.125rem 2.5rem;  font-size: 0.875rem; }
+  .btn-sm {
+    min-height: 0;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.8125rem;
+    letter-spacing: -0.003em;
+  }
+  .btn-primary {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent-fill) 88%, black); }
+  }
+  .btn-secondary {
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
+    color: var(--fg);
+  }
+  @media (hover: hover) {
+    .btn-secondary:hover { background: color-mix(in srgb, var(--fg) 11%, transparent); }
+  }
 
-  /* Nav links and other bare pressables get the same press response. */
-  .pressable { transition: color 0.2s ease, opacity 0.15s ease, transform 0.15s ease; }
-  .pressable:active { transform: scale(0.96); opacity: 0.75; transition-duration: 100ms; }
+  /* Text link with a trailing chevron that nudges on hover. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 400;
+  }
+  .link svg { transition: transform 0.2s var(--ease-out-soft); }
+  @media (hover: hover) {
+    .link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+    .link:hover svg { transform: translateX(2px); }
+  }
+  .link:active { opacity: 0.6; }
 
-  /* Translucent floating chrome. Content scrolls underneath rather than the
-     bar consuming a fixed opaque strip. */
-  /* Do NOT hand-write -webkit-backdrop-filter here. Lightning CSS (Tailwind
-     v4's compiler) auto-prefixes from the browser targets, and a manual
-     prefix makes it emit ONLY the prefixed property, dropping the standard
-     one — which silently kills the blur in Chrome. */
+  /* ---------- Surfaces ---------- */
+  .card {
+    background: var(--card);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .shot {
+    border-radius: 0.875rem;
+    box-shadow: 0 0 0 1px var(--line), var(--shadow);
+    overflow: hidden;
+  }
+
+  /* Translucent floating chrome; content scrolls underneath. Don't hand-write
+     -webkit-backdrop-filter: Tailwind v4's compiler prefixes it, and a manual
+     prefix makes it drop the standard property in Chrome. */
   .material {
-    background: color-mix(in srgb, var(--color-ink) 82%, transparent);
-    backdrop-filter: blur(20px) saturate(180%);
+    background: var(--chrome);
+    backdrop-filter: saturate(180%) blur(20px);
   }
 
-  /* Scroll edge effect: a soft gradient where content passes under the bar,
-     instead of a hard hairline. Only rendered once content actually overlaps. */
+  /* A soft edge where content passes under the bar, not a hard rule. */
   .scroll-edge::after {
     content: "";
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    height: 24px;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-ink) 55%, transparent),
-      transparent
-    );
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- Reveal ----------
+     Content is visible by default. Only once the inline script in the layout
+     marks JS as running do off-screen blocks start hidden, so the page reads
+     fine with scripts off and nothing flashes on a slow load. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
 /* ============================================
    ACCESSIBILITY PREFERENCES
-   Three independent signals, per Apple's guidance. Reduced motion is not
-   "no feedback" — it's a non-vestibular equivalent, so opacity and color
-   changes stay and only travel/oscillation is removed.
+   Reduced motion keeps the fade and drops the travel.
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-
-  /* Perpetual motion is the main offender here: the status dot pulses
-     forever and the hero role types/deletes on a loop. Both stop. */
-  .animate-pulse-dot,
-  .animate-caret {
-    animation: none !important;
-  }
-
-  /* Collapse travel, keep the fade. Presses stay responsive. Staggered
-     reveal delays are inline styles, so they need clearing here too —
-     otherwise the cascade of sections still trickles in. */
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 150ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-  .btn:hover, .btn:active,
-  .pressable:hover, .pressable:active {
-    transform: none;
-  }
+  .js .reveal { transform: none; transition: opacity 0.3s ease; }
+  .btn:active { transform: none; }
+  .link svg { transition: none; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* Frost the glass into a solid. The blur is decoration; the legibility
-     it costs is not worth defending. */
   .material {
-    background: var(--color-ink) !important;
-    backdrop-filter: none !important;
-  }
-  .material-paper {
-    background: var(--color-paper) !important;
-    backdrop-filter: none !important;
+    background: var(--bg);
+    backdrop-filter: none;
   }
 }
 
 @media (prefers-contrast: more) {
-  .material {
-    background: var(--color-ink) !important;
-    backdrop-filter: none !important;
-    border-color: var(--color-aqua) !important;
-  }
-  /* Muted copy is the first thing to fail at high contrast — promote it. */
-  .text-muted { color: var(--color-pale) !important; }
-  :focus-visible { outline-width: 3px; }
+  :root { --fg-2: var(--fg); --line: color-mix(in srgb, var(--fg) 40%, transparent); }
+  .material { background: var(--bg); backdrop-filter: none; }
+  .card { box-shadow: 0 0 0 1px var(--fg); }
 }
