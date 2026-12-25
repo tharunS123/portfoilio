@@ -249,26 +249,11 @@ section[id] {
     background: linear-gradient(100deg, #4c0b02, #5b3052);
     color: #f2ece3;
   }
-  .stage-ink {
-    /* The transcript screenshot's own background, so it sits flush. */
-    --stage: #111825;
-    --tape-front: #dfe9e6;
-    --tape-ink: rgb(17 24 37 / 0.7);
-    --tape-edge: rgb(17 24 37 / 0.2);
-    background: var(--stage);
-    color: #dfe9e6;
-  }
   /* Name strips lie blue side up, so they read on a white card. */
   .tape-blue {
     --tape-front: #0071e3;
     --tape-ink: rgb(255 255 255 / 0.92);
     --tape-edge: rgb(0 0 0 / 0.12);
-  }
-  .stage-ticker {
-    --tape-front: #ece9e2;
-    --tape-ink: rgb(5 5 5 / 0.65);
-    --tape-edge: rgb(5 5 5 / 0.25);
-    background: #050505;
   }
 
   /* Translucent floating chrome; content scrolls underneath. Don't hand-write
@@ -360,19 +345,6 @@ section[id] {
   }
   .segment { transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
 
-  /* Chief of Staff: a name lights when its track arrives, then is ticked off. */
-  .js .specialist {
-    opacity: 0.4;
-    transition: opacity 0.3s ease var(--at);
-  }
-  .js [data-sent="true"] .specialist { opacity: 1; }
-  .js .tick path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.3s var(--ease-out-soft) calc(var(--at) + 0.7s);
-  }
-  .js [data-sent="true"] .tick path { stroke-dashoffset: 0; }
-
   .page-progress { display: none; }
 }
 
@@ -424,7 +396,6 @@ section[id] {
   .pill, .window { transform: none; filter: none; }
   .word { animation: none; }
   .segment { transition: none; }
-  .js .specialist, .js .tick path { transition-delay: 0s; }
   .btn:active { transform: none; }
   .link svg { transition: none; }
 }

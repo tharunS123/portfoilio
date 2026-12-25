@@ -13,6 +13,7 @@ Project screenshots are in `src/assets/projects/`. All of them were already publ
 | `aster-meetings`, `aster-notes`, `aster-insights`, `aster-style` | [Aster's site](https://aster-local.vercel.app/) `assets/` |
 | `aster-pill-*.webp` | [Aster](https://github.com/tharunS123/Aster) `assets/screenshots/` |
 | `chief-of-staff.webp` | [Chief-of-Staff](https://github.com/tharunS123/Chief-of-Staff) `assets/example-run.png` |
+| `chief-of-staff-fan.webp`, `signalist-ticker.webp` | Generated with Higgsfield (default image model) for the Chief of Staff and Signalist stages. |
 | `signalist.webp` | [stockapp](https://github.com/tharunS123/stockapp) `public/assets/images/dashboard.png` (cropped) |
 
 ## Design
@@ -29,8 +30,8 @@ The one visual motif is a strip of punched paper tape that runs end to end. It i
 | --- | --- |
 | Hero | Punched with the headline. Runs in once, then feeds as you scroll; you can grab and throw it. |
 | Aster | Hold the button and the tape folds into a waveform; let go and the sentence is inserted. No microphone is used. |
-| Chief of Staff | Eight data tracks peel off one strip, one per specialist. |
-| Signalist | Ticker tape folded into a price line. The shape is decorative, not data. |
+| Chief of Staff | A generated photograph of one strip fanning into eight, one per specialist. |
+| Signalist | A generated photograph of ticker tape folded into a rising line. The shape is decorative, not data. |
 | Earlier projects | A short strip punched with the project's name. |
 | Contact | Punches a note as you type it. The button opens an email with that note; the page sends nothing itself. |
 

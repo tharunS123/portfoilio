@@ -28,7 +28,7 @@ export type TapePath = { points: Vec[]; length: number; at: number[] };
 /** Eight data tracks, one sprocket, a margin each side and a printed lane. */
 export const LANES = 11.4;
 const SPROCKET_LANE = 4;
-export const DATA_LANES = [1, 2, 3, 5, 6, 7, 8, 9];
+const DATA_LANES = [1, 2, 3, 5, 6, 7, 8, 9];
 
 const encoder = new TextEncoder();
 
@@ -39,15 +39,6 @@ export function encode(text: string): Row[] {
   return Array.from(text).flatMap((char) =>
     Array.from(encoder.encode(char), (byte, i) => ({ byte, char: i === 0 ? char : "" }))
   );
-}
-
-/** Sets track 8 so every row has an even number of holes, as 7-bit tape did. */
-export function withParity(rows: Row[]): Row[] {
-  return rows.map((row) => {
-    let odd = 0;
-    for (let bits = row.byte; bits; bits >>= 1) odd ^= bits & 1;
-    return { ...row, byte: odd ? row.byte | 0x80 : row.byte };
-  });
 }
 
 export function pathFrom(points: Vec[]): TapePath {
@@ -109,8 +100,6 @@ const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 export type DrawOptions = {
   path: TapePath;
-  /** Overrides the front colour by direction of travel (screen slope). */
-  tint?: (slope: number) => RGB;
   rows: Row[];
   /** Width of the strip in px. */
   width: number;
@@ -147,7 +136,6 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     tilt = 0.62,
     print = true,
     repeat = true,
-    tint,
   } = options;
 
   const lane = width / LANES;
@@ -208,7 +196,7 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     const inText = repeat || (index >= 0 && index < rows.length);
     const row = inText ? rows[mod(index, rows.length)] : undefined;
 
-    const colour = front ? (tint?.(dy / (dx || 1e-6)) ?? palette.front) : palette.back;
+    const colour = front ? palette.front : palette.back;
     const from = light[Math.max(0, i - 1)];
     const prevSame = i > 0 && facing[i - 1] === facing[i];
     const start = prevSame ? (from + light[i]) / 2 : light[i];

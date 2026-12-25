@@ -1,14 +1,14 @@
 import Image from "next/image";
-import { featuredProjects, moreProjects, specialists, type Project } from "@/data/resume";
+import { featuredProjects, moreProjects, type Project } from "@/data/resume";
 import AsterDemo from "./AsterDemo";
 import AsterWindows from "./AsterWindows";
-import DispatchTape from "./DispatchTape";
 import NameTape from "./NameTape";
 import Reveal from "./Reveal";
-import TickerTape from "./TickerTape";
 import { ArrowUpRight, Chevron } from "./icons";
 import chiefOfStaff from "@/assets/projects/chief-of-staff.webp";
 import signalist from "@/assets/projects/signalist.webp";
+import chiefOfStaffFan from "@/assets/projects/chief-of-staff-fan.webp";
+import signalistTicker from "@/assets/projects/signalist-ticker.webp";
 
 const [aster, cos, signal] = featuredProjects;
 
@@ -108,8 +108,10 @@ export default function Work() {
                 <ProjectLinks project={cos} />
               </div>
             </div>
-            <div className="stage-ink mt-10 flex grow flex-col justify-end">
-              <DispatchTape specialists={specialists} text="/chief-of-staff" />
+            <div className="mt-10 flex grow flex-col justify-end">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-t-[0.875rem]">
+                <Image src={chiefOfStaffFan} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
+              </div>
               <div className="relative h-56 overflow-hidden px-6 sm:px-8">
                 <Image
                   src={chiefOfStaff}
@@ -132,8 +134,10 @@ export default function Work() {
                 <ProjectLinks project={signal} />
               </div>
             </div>
-            <div className="stage-ticker mt-10 flex grow flex-col justify-end overflow-hidden">
-              <TickerTape text={signal.tagline} />
+            <div className="mt-10 flex grow flex-col justify-end overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[0.875rem]">
+                <Image src={signalistTicker} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
+              </div>
               <div className="overflow-hidden pt-8 pl-6 sm:pl-8">
                 <Image
                   src={signalist}
