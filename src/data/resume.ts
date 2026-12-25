@@ -107,6 +107,18 @@ export const featuredProjects: Project[] = [
   },
 ];
 
+/** Chief of Staff's eight subagents, as the resume lists them. */
+export const specialists = [
+  "UX",
+  "Design systems",
+  "Systems architecture",
+  "Data architecture",
+  "Front end",
+  "Swift/macOS",
+  "Voice AI",
+  "Privacy",
+];
+
 export const moreProjects: Project[] = [
   {
     slug: "easy-chat",

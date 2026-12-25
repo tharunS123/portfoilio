@@ -50,6 +50,7 @@ export default function Navbar() {
     <header
       className={`material fixed inset-x-0 top-0 z-50 ${scrolled || open ? "scroll-edge" : ""}`}
     >
+      <span aria-hidden className="page-progress" />
       <nav aria-label="Main" className="shell flex h-12 items-center justify-between">
         <a
           href="#top"
