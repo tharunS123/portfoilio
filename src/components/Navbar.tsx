@@ -43,9 +43,9 @@ export default function Navbar() {
   const initial = active === "top" ? profile.shortName[0] : active[0].toUpperCase();
 
   return (
-    <header className="sticky top-0 z-50 bg-bench-deep text-chalk">
+    <header className="sticky top-0 z-50 bg-chassis-deep text-legend">
       <nav aria-label="Main" className="shell flex h-13 items-center justify-between gap-6">
-        <a href="#top" onClick={() => setOpen(false)} className="font-extrabold tracking-[-0.01em] no-underline">
+        <a href="#top" onClick={() => setOpen(false)} className="font-bold tracking-[-0.01em] no-underline">
           <span className="sm:hidden">{profile.shortName}</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className="t-small font-semibold decoration-front decoration-dotted decoration-[0.2em] underline-offset-[0.35em] hover:underline aria-[current]:text-front aria-[current]:underline"
+                className="t-small decoration-signal decoration-dotted decoration-[0.2em] underline-offset-[0.35em] hover:underline aria-[current]:underline"
               >
                 {label}
               </a>

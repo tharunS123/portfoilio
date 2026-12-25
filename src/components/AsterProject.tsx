@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useCanvas } from "@/hooks/useCanvas";
-import { clamp, drawTape, easeInOut, encode, pathFrom, readPalette } from "@/lib/tape";
+import { clamp, drawTape, easeInOut, encode, mix, pathFrom, readPalette } from "@/lib/tape";
 import listeningPill from "@/assets/projects/aster-pill-listening.webp";
 import insertedPill from "@/assets/projects/aster-pill-inserted.webp";
 import AsterWindows from "./AsterWindows";
@@ -20,8 +20,8 @@ const QUIET = 0.12;
 type State = "idle" | "short" | "listening" | "inserted";
 
 /**
- * Aster's name runs into its own waveform. Hold the button and the tape folds
- * with the voice; let go and the sentence is written. No microphone is used.
+ * Aster's name runs into its own waveform. Hold the button and the tape goes
+ * live and folds with the voice; let go and the sentence is written. No microphone is used.
  */
 export default function AsterProject({ name, children }: { name: string; children: ReactNode }) {
   const [state, setState] = useState<State>("idle");
@@ -61,6 +61,7 @@ export default function AsterProject({ name, children }: { name: string; childre
     let level = 0;
     let greeting = 0;
     let voice = 0;
+    let live = 0; // 0 is bare metal, 1 is signal orange
     let last = 0;
     let enteredAt = 0;
 
@@ -86,6 +87,8 @@ export default function AsterProject({ name, children }: { name: string; childre
         greeting = greeting > 0.02 ? greeting * Math.exp(-dt / 520) : 0;
         level = still ? target : level + (target - level) * (1 - Math.exp(-dt / 90));
         if (listening.current && !still) voice += dt * 0.004;
+        const wanted = listening.current ? 1 : 0;
+        live = still ? wanted : live + (wanted - live) * (1 - Math.exp(-dt / 110));
 
         const strip = parseFloat(styles.fontSize) * 1.1;
         const floor = height / 2 + strip / 2;
@@ -99,6 +102,7 @@ export default function AsterProject({ name, children }: { name: string; childre
           return { x: t * (width + strip), y: floor + envelope * wave * reach };
         });
         const path = pathFrom(points);
+        const palette = readPalette(styles);
         const arrived = still ? 1 : enteredAt ? clamp((now - enteredAt - 350) / 1000) : 0;
 
         drawTape(ctx, {
@@ -108,9 +112,10 @@ export default function AsterProject({ name, children }: { name: string; childre
           upright: true,
           print: false,
           until: path.length * easeInOut(arrived),
-          palette: readPalette(styles),
+          palette: { ...palette, front: mix(palette.front, palette.back, live) },
         });
-        return !still && enteredAt > 0 && (arrived < 1 || listening.current || Math.abs(level - QUIET) > 0.004);
+        const moving = arrived < 1 || listening.current || live > 0.004 || Math.abs(level - QUIET) > 0.004;
+        return !still && enteredAt > 0 && moving;
       },
     };
   });
@@ -120,8 +125,8 @@ export default function AsterProject({ name, children }: { name: string; childre
     <>
       <div className="shell">
         <div className="run">
-          <FeedIn>
-            <Strip as="h3" size="project" torn={false}>
+          <FeedIn className={isListening ? "live" : ""}>
+            <Strip as="h3" size="project" cut={false}>
               {name}
             </Strip>
           </FeedIn>

@@ -14,18 +14,19 @@ Project screenshots are in `src/assets/projects/`. All of them were already publ
 | --- | --- |
 | `aster-meetings`, `aster-notes`, `aster-insights`, `aster-style` | [Aster's site](https://aster-local.vercel.app/) `assets/` |
 | `aster-pill-*.webp` | [Aster](https://github.com/tharunS123/Aster) `assets/screenshots/` |
-| `chief-of-staff.webp` | [Chief-of-Staff](https://github.com/tharunS123/Chief-of-Staff) `assets/example-run.png`, printed onto the tape with CSS |
+| `chief-of-staff.webp` | [Chief-of-Staff](https://github.com/tharunS123/Chief-of-Staff) `assets/example-run.png`, printed onto the metal with CSS |
 | `signalist.webp` | [stockapp](https://github.com/tharunS123/stockapp) `public/assets/images/dashboard.png` (cropped) |
 
 ## Design
 
-The site is one strip of punched paper tape lying on a workbench. Five rules keep it consistent:
+The site is a tape reader: aluminised punched tape running through a gunmetal instrument panel. Six rules keep it consistent:
 
-1. **One tape, two sides.** Canary front, pink reverse. The bench is green, and every hole shows the bench.
-2. **Headings are punched.** They are set in Leader, a typeface made for this site from tape holes, the way operators labelled real tape. It is ordinary text: selectable, and read normally by screen readers. Text is set in Besley, a Clarendon.
-3. **The grid is the tape's.** Eight tracks, with the feed holes after the third. Sections, the reader's lamps and the skills record all sit on it.
-4. **Sections open with a byte.** A row of holes gives the section's initial in ASCII, and the lamps under the navigation show the same byte while you are in it.
-5. **Anything you can press is a torn piece of tape.** Pointing at it punches every hole, which is how operators rubbed out a row; pressing it feeds the tape forward.
+1. **Orange means live.** It is the colour of flight-test wiring, and it marks what is lit, selected, held or moving. The only other place it appears is the reverse of the tape and the line under a link. Everything else is metal, panel or print.
+2. **Every hole shows the panel.** Headings on tape, section markers and the skills record all follow it.
+3. **Headings are punched.** They are set in Leader, a typeface made for this site from tape holes, the way operators labelled real tape. It is ordinary text: selectable, and read normally by screen readers. Text is set in B612, drawn for Airbus cockpit screens, and data (dates, stacks, readings) in its mono cut.
+4. **The grid is the tape's.** Eight tracks, with the feed holes after the third. Sections, the reader's lamps and the skills record all sit on it.
+5. **Sections open with a byte.** A row of holes gives the section's initial in ASCII, with its reading printed beside it, and the lamps under the navigation show the same byte while you are in it.
+6. **Anything you can press is a plate of tape carrying its own label in code.** Pointing at it makes it live and punches every hole, which is how operators rubbed out a row; pressing it feeds the tape forward.
 
 There is one appearance rather than a light and a dark theme.
 
@@ -34,7 +35,7 @@ There is one appearance rather than a light and a dark theme.
 | Where | What it does |
 | --- | --- |
 | Hero | The headline over three strips, then a live ribbon punched with the same words in ASCII. It feeds as you scroll; you can grab and throw it. |
-| Aster | The name's tape runs on into a waveform. Hold the button and it folds with the voice; let go and the sentence is written. No microphone is used. |
+| Aster | The name's tape runs on into a waveform. Hold the button and it goes live and folds with the voice; let go and the sentence is written. No microphone is used. |
 | Chief of Staff | The name's tape is slit along its eight tracks, one per specialist. |
 | Signalist | The name's tape folds into a price line. The shape is decorative, not data. |
 | Skills | A punch record: three roles and five projects make eight tracks, and a hole marks where each skill was used. |

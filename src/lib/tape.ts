@@ -1,5 +1,5 @@
 /**
- * Punched paper tape, drawn on a 2D canvas.
+ * Punched tape, drawn on a 2D canvas.
  *
  * The tape is the site's one visual motif: a single strip that runs end to
  * end. It is real 8-level tape, so every row of holes is one byte of the text
@@ -146,6 +146,14 @@ export type DrawOptions = {
 /** Light from the front left, as a direction on the surface. */
 const LIGHT = { x: -0.55, y: 0.835 };
 
+/**
+ * How bright satin metal looks for a given angle to the light: a soft falloff
+ * with a narrow highlight on top. Values above 1 clip toward white.
+ */
+const satin = (facing: number) => 0.42 + 0.46 * facing + 0.26 * facing ** 10;
+/** Tape running straight across. Upright scenes are scaled so this is 1. */
+const STRAIGHT = satin(LIGHT.y);
+
 export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
   // Printed characters use whatever face the canvas element inherits.
   const font = getComputedStyle(ctx.canvas).fontFamily;
@@ -192,9 +200,7 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     const nx = front ? -dy / len : dy / len;
     const ny = front ? dx / len : -dx / len;
     facing.push(front !== over);
-    const lit = 0.3 * Math.max(0, nx * LIGHT.x + ny * LIGHT.y);
-    // Upright tape is full brightness where it runs straight, to match a flat strip.
-    light.push(pose === "flat" ? 1 : (upright ? 0.75 : 0.68) + lit);
+    light.push(pose === "flat" ? 1 : satin(Math.max(0, nx * LIGHT.x + ny * LIGHT.y)) / (upright ? STRAIGHT : 1));
   }
 
   const order = Array.from({ length: count }, (_, i) => i);
@@ -257,12 +263,12 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
         if (row.byte & (1 << bit)) hole(laneIndex, dataHole);
       });
     }
-    const paper = new Path2D(holes);
-    paper.rect(0, 0, pitch + 0.6, width);
-    ctx.fill(paper, "evenodd");
+    const sheet = new Path2D(holes);
+    sheet.rect(0, 0, pitch + 0.6, width);
+    ctx.fill(sheet, "evenodd");
 
-    // A fine rim gives each hole the paper's thickness, and keeps the punches
-    // readable where lit paper is nearly as bright as the page behind it.
+    // A fine rim gives each hole the tape's thickness, and keeps the punches
+    // readable where lit tape is nearly as bright as the page behind it.
     ctx.strokeStyle = palette.edge;
     ctx.lineWidth = 0.7;
     ctx.stroke(holes);
@@ -312,7 +318,7 @@ function readColour(styles: CSSStyleDeclaration, name: string): RGB {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
 }
 
-/** The site's paper colours, from the `--tape-*` properties in globals.css. */
+/** The tape's colours, from the `--tape-*` properties in globals.css. */
 export function readPalette(styles: CSSStyleDeclaration): TapePalette {
   return {
     front: readColour(styles, "--tape-front"),
@@ -322,6 +328,7 @@ export function readPalette(styles: CSSStyleDeclaration): TapePalette {
   };
 }
 
+export const mix = (a: RGB, b: RGB, t: number) => a.map((v, i) => v + (b[i] - v) * t) as RGB;
 export const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 export const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 export const easeOut = (t: number) => 1 - (1 - t) ** 4;

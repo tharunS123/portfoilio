@@ -71,7 +71,16 @@ export default function ChiefTape({ name, specialists }: { name: string; special
           ctx.strokeStyle = `rgb(${palette.front.join(" ")})`;
           ctx.stroke();
 
-          ctx.fillStyle = styles.getPropertyValue("--bench");
+          // The brief on its way out: the moving end is live, then goes quiet.
+          const left = 1 - reach / run;
+          if (left > 0.004) {
+            ctx.beginPath();
+            for (let x = Math.max(0, reach - 70); x <= reach; x += 3) ctx.lineTo(split + x, y(x));
+            ctx.strokeStyle = `rgb(${palette.back.join(" ")} / ${clamp(left * 14)})`;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = styles.getPropertyValue("--chassis");
           ctx.beginPath();
           for (let k = 0, x = unit / 2; x < reach - unit / 2; k++, x += unit) {
             const { byte } = rows[(first + k) % rows.length];
@@ -88,10 +97,10 @@ export default function ChiefTape({ name, specialists }: { name: string; special
   });
 
   return (
-    <div className="shell reverse">
+    <div className="shell">
       <div className="run !mr-0">
         <FeedIn>
-          <Strip as="h3" size="project" torn={false}>
+          <Strip as="h3" size="project" cut={false}>
             {name}
           </Strip>
         </FeedIn>

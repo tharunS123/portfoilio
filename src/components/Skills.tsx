@@ -11,9 +11,9 @@ const tracks = [...roleTracks, ...projectTracks];
  */
 export default function Skills() {
   return (
-    <section id="skills" className="on-bench overflow-x-clip pb-[clamp(5rem,10vw,9rem)]">
+    <section id="skills" className="on-chassis overflow-x-clip pb-[clamp(5rem,10vw,9rem)]">
       <div className="shell">
-        <ByteRow char="S" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
+        <ByteRow note char="S" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
         <FeedIn>
           <Strip as="h2" size="section">
             Skills
@@ -75,7 +75,7 @@ export default function Skills() {
           ))}
         </table>
         <p className="mt-8">
-          <span className="font-extrabold">Also:</span> {alsoListed.join(", ")}
+          <span className="font-bold">Also:</span> {alsoListed.join(", ")}
         </p>
       </div>
     </section>

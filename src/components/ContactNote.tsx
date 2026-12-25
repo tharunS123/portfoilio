@@ -87,7 +87,7 @@ export default function ContactNote({ email, children }: { email: string; childr
 
   return (
     <>
-      <canvas ref={ref} aria-hidden className="mt-2 block h-52 w-full sm:h-64" />
+      <canvas ref={ref} aria-hidden className="font-mono mt-2 block h-52 w-full sm:h-64" />
 
       <div className="shell">
         <div className="tracks gap-y-10">
@@ -105,7 +105,7 @@ export default function ContactNote({ email, children }: { email: string; childr
               autoComplete="off"
               enterKeyHint="done"
               placeholder="Hi Tharun, …"
-              className="mt-4 block h-14 w-full max-w-[40rem] rounded-none border-b-4 border-dotted border-front bg-bench-deep px-4 text-lg text-chalk placeholder:text-chalk-2"
+              className="mt-4 block h-14 w-full max-w-[40rem] rounded-none border border-[var(--legend-2)] bg-chassis-deep font-mono px-4 text-lg text-legend placeholder:text-legend-2"
             />
             <a href={href} className="tag mt-6">
               {note.trim() ? "Email this note" : "Email me"}

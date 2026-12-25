@@ -1,57 +1,61 @@
 @import "tailwindcss";
 
 /* ============================================
-   ONE TAPE, TWO SIDES, ON A BENCH
+   A TAPE READER
 
-   bench   the surface everything lies on, and what every hole shows
-   tape    canary front, pink reverse
-   ink     printed text on tape
-   chalk   text written straight on the bench
+   chassis  the powder-coated panel, and what every hole shows
+   metal    aluminised tape
+   signal   the orange of flight-test wiring. It means live, and nothing else:
+            lit, selected, held or moving. It is also the tape's reverse
+   legend   text printed on the panel
+   ink      text printed on the tape
 
-   There is one appearance. It is a coloured surface, not a light or a dark
-   theme, so it does not switch with the system setting.
+   There is one appearance. It is a surface, not a light or a dark theme, so
+   it does not switch with the system setting.
    ============================================ */
 :root {
-  --bench: #0d4a3d;
-  --bench-deep: #083529;
-  --front: #f6d155;
-  --reverse: #f2aebb;
-  --ink: #08281f;
-  --ink-2: #24463a;
-  --chalk: #f7f1d8;
-  --chalk-2: #cbd8bf;
+  --chassis: #23282d;
+  --chassis-deep: #181c20;
+  --metal: #cfd5d9;
+  --signal: #ff6a3d;
+  --ink: #14181b;
+  --ink-2: #3f484f;
+  --legend: #eef1f3;
+  --legend-2: #afb8bf;
+  --hairline: rgb(238 241 243 / 0.16);
 
-  /* What the canvas renderer reads. Paper colours must be #rrggbb. */
-  --tape-front: var(--front);
-  --tape-back: var(--reverse);
-  --tape-ink: rgb(8 40 31 / 0.85);
-  --tape-edge: rgb(8 40 31 / 0.22);
-  --tape-shadow: rgb(3 22 17 / 0.5);
+  /* What the canvas renderer reads. Tape colours must be #rrggbb. */
+  --tape-front: var(--metal);
+  --tape-back: var(--signal);
+  --tape-ink: rgb(20 24 27 / 0.9);
+  --tape-edge: rgb(20 24 27 / 0.3);
+  --tape-shadow: rgb(8 10 12 / 0.6);
 
   /* The grid is the tape's: eight tracks, with the feed lane after the third. */
   --margin: clamp(1rem, 4vw, 3.5rem);
   --lane: clamp(1.5rem, 5vw, 4.5rem);
-  --row: 1.5rem;
+  --row: 1.25rem;
 
-  --ease-feed: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-feed: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }
 
-.reverse {
-  --tape-front: var(--reverse);
-  --tape-back: var(--front);
+.live {
+  --tape-front: var(--signal);
+  --tape-back: var(--metal);
 }
 
 @theme inline {
-  --color-bench: var(--bench);
-  --color-bench-deep: var(--bench-deep);
-  --color-front: var(--front);
-  --color-reverse: var(--reverse);
+  --color-chassis: var(--chassis);
+  --color-chassis-deep: var(--chassis-deep);
+  --color-metal: var(--metal);
+  --color-signal: var(--signal);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-chalk: var(--chalk);
-  --color-chalk-2: var(--chalk-2);
-  --font-text: var(--font-besley), "Clarendon", "Rockwell", Georgia, serif;
+  --color-legend: var(--legend);
+  --color-legend-2: var(--legend-2);
+  --font-text: var(--font-b612), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-b612-mono), ui-monospace, Menlo, monospace;
 }
 
 /* ============================================
@@ -60,27 +64,27 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background: var(--bench);
+  background: var(--chassis);
 }
 
 body {
-  background: var(--bench);
-  color: var(--chalk);
-  font-family: var(--font-besley), "Clarendon", "Rockwell", Georgia, serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  background: var(--chassis);
+  color: var(--legend);
+  font-family: var(--font-b612), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--reverse);
+  background: var(--signal);
   color: var(--ink);
 }
 
-/* Two rings, one light and one dark, so focus shows on bench and on tape. */
+/* Two rings, one light and one dark, so focus shows on panel and on tape. */
 :focus-visible {
-  outline: 3px solid var(--chalk);
+  outline: 3px solid var(--legend);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--ink);
 }
@@ -93,15 +97,13 @@ li[id] {
 
 @layer components {
   /* ---------- Surfaces ---------- */
-  .on-front,
-  .on-reverse {
+  .on-metal {
+    background: var(--metal);
     color: var(--ink);
     --quiet: var(--ink-2);
   }
-  .on-front { background: var(--front); }
-  .on-reverse { background: var(--reverse); }
-  .on-bench { --quiet: var(--chalk-2); }
-  .quiet { color: var(--quiet, var(--chalk-2)); }
+  .on-chassis { --quiet: var(--legend-2); }
+  .quiet { color: var(--quiet, var(--legend-2)); }
 
   /* ---------- Grid ---------- */
   .shell {
@@ -129,9 +131,9 @@ li[id] {
     }
     :is(.tracks, .tracks-row) > .a { grid-column: a / feed; }
   }
-  /* On the bench there are no feed holes, so small screens get the lane back. */
+  /* On the chassis there are no feed holes, so small screens get the lane back. */
   @media (max-width: 63.99rem) {
-    .on-bench .tracks { grid-template-columns: [a b] minmax(0, 1fr) [end]; }
+    .on-chassis .tracks { grid-template-columns: [a b] minmax(0, 1fr) [end]; }
   }
 
   /* The feed holes, running down a section that is itself tape. */
@@ -140,7 +142,7 @@ li[id] {
     inset-block: 0;
     grid-column: feed;
     width: 100%;
-    background: radial-gradient(circle at 50% 50%, var(--bench) 0.28rem, transparent 0.32rem) 50% 0 / 100% var(--row);
+    background: radial-gradient(circle at 50% 50%, var(--chassis) 0.22rem, transparent 0.25rem) 50% 0 / 100% var(--row);
   }
   @media (max-width: 63.99rem) {
     .feed-lane { width: 0.75rem; }
@@ -149,7 +151,7 @@ li[id] {
   /* A line of small holes to tear along. */
   .perforation {
     height: 0.5rem;
-    background: radial-gradient(circle, var(--bench) 0.14rem, transparent 0.17rem) 0 50% / 0.75rem 100% repeat-x;
+    background: radial-gradient(circle, var(--chassis) 0.1rem, transparent 0.125rem) 0 50% / 0.5rem 100% repeat-x;
   }
 
   /* ---------- Section marker ----------
@@ -165,46 +167,60 @@ li[id] {
     width: var(--dot, clamp(1rem, 3.4vw, 3rem));
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--bench);
+    background: var(--chassis);
   }
   .byte i[data-bit="0"] { visibility: hidden; }
   .byte i.feed-hole { width: calc(var(--dot, clamp(1rem, 3.4vw, 3rem)) * 0.5); }
-  .on-bench .byte i { background: var(--front); }
+  .on-chassis .byte i { background: var(--metal); }
   /* A section that is tape already has feed holes running through this row. */
-  :is(.on-front, .on-reverse) .byte .feed-hole { visibility: hidden; }
+  .on-metal .byte .feed-hole { visibility: hidden; }
 
   /* The same row as lamps on the reader. Unlit lamps stay visible. */
   .lamps { --dot: 0.5rem; }
   .lamps.byte i {
-    background: var(--front);
+    background: var(--signal);
     transition: opacity 0.18s ease calc(var(--n) * 22ms);
   }
-  .lamps.byte i[data-bit="0"] { visibility: visible; opacity: 0.16; }
-  .lamps.byte i.feed-hole { width: 0.25rem; opacity: 0.5; }
+  .lamps.byte i[data-bit="0"] { visibility: visible; background: var(--legend); opacity: 0.18; }
+  .lamps.byte i.feed-hole { width: 0.25rem; background: var(--legend); opacity: 0.35; }
+
+  /* What the row says, for anyone who doesn't read ASCII. */
+  .byte-note {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--quiet);
+  }
+  @media (max-width: 47.99rem) {
+    .byte-note { display: none; }
+  }
 
   /* ---------- Leader ----------
      Letters made of punched holes. Every column is 0.1em, so holes in the
      letters, the blank tape around them and the canvas all share a pitch. */
   .leader {
-    font-family: var(--font-leader-plain), var(--font-besley), serif;
+    font-family: var(--font-leader-plain), var(--font-b612), sans-serif;
     font-weight: 400;
     font-synthesis: none;
     line-height: 1.12;
-    color: var(--bench);
+    color: var(--chassis);
   }
-  .on-bench .leader { color: var(--front); }
+  .on-chassis .leader { color: var(--metal); }
 
   .strip {
     position: relative;
     display: block;
     width: max-content;
-    font-family: var(--font-leader-tape), var(--font-besley), serif;
+    font-family: var(--font-leader-tape), var(--font-b612), sans-serif;
     font-weight: 400;
     font-synthesis: none;
     line-height: 1.1;
     white-space: nowrap;
     background: var(--tape-front);
-    color: var(--bench);
+    color: var(--chassis);
   }
   /* The strip has already come from somewhere: blank tape off the left edge. */
   .strip::before {
@@ -225,13 +241,14 @@ li[id] {
   }
   .strip > span::after { content: " "; }
 
-  /* Tape is torn against a bar that leaves an arrow, pointing the way it runs. */
-  .strip.torn {
-    padding-right: 0.5em;
-    clip-path: polygon(-60vw 0, calc(100% - 0.55em) 0, 100% 50%, calc(100% - 0.55em) 100%, -60vw 100%);
+  /* Cut square. A lit top edge and a dark lower one give the metal thickness. */
+  .strip,
+  .strip::before {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(0 0 0 / 0.28);
   }
+  .strip.cut { padding-right: 0.2em; }
 
-  .size-hero { font-size: clamp(2.25rem, min(11.9vw, 15svh), 10.5rem); }
+  .size-hero { font-size: clamp(2.25rem, min(12.2vw, 15svh), 10.5rem); }
   .size-section { font-size: min(11.2vw, max(3.5rem, 7.4vw), 6rem); }
   .size-project { font-size: clamp(1.75rem, 11vw, 3.5rem); }
   @media (min-width: 64rem) {
@@ -257,11 +274,7 @@ li[id] {
     .run > .scene { height: 11.5rem; margin-inline: calc((100% - 100vw) / 2); }
     .run > .scene.tall { height: 17rem; margin-top: 1rem; }
     .run > .scene canvas { font-size: 4rem; }
-    /* Below the name rather than beside it, so the name ends in a torn point. */
-    .run .strip {
-      padding-right: 0.5em;
-      clip-path: polygon(-60vw 0, calc(100% - 0.55em) 0, 100% 50%, calc(100% - 0.55em) 100%, -60vw 100%);
-    }
+    .run .strip { padding-right: 0.2em; }
   }
   @media (min-width: 64rem) {
     .run { grid-template-columns: max-content minmax(0, 1fr); }
@@ -270,32 +283,39 @@ li[id] {
 
   /* ---------- Text ---------- */
   .t-lead {
-    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
-    line-height: 1.38;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.125rem, 1.75vw, 1.5rem);
+    line-height: 1.45;
   }
   .t-strong {
-    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-    line-height: 1.22;
-    font-weight: 800;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.3125rem, 1.9vw, 1.625rem);
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   .t-small {
     font-size: 0.9375rem;
-    line-height: 1.5;
+    line-height: 1.55;
+  }
+  /* Data: dates, stacks, readings. */
+  .t-data {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   .link {
     color: inherit;
     font-weight: 700;
-    text-decoration: underline dotted 0.2em;
+    text-decoration: underline dotted 0.16em var(--signal);
     text-underline-offset: 0.32em;
     text-decoration-skip-ink: none;
   }
   @media (hover: hover) {
     .link:hover { text-decoration-style: solid; }
   }
+
+  /* Orange is too close to metal in brightness to underline on it. */
+  :is(.on-metal, .record) .link { text-decoration-color: currentColor; }
 
   .holes > li {
     position: relative;
@@ -309,9 +329,9 @@ li[id] {
     width: 0.55rem;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--bench);
+    background: var(--chassis);
   }
-  .on-bench .holes > li::before { background: var(--front); }
+  .on-chassis .holes > li::before { background: var(--metal); }
 
   /* A figure and its label, joined by feed holes. */
   .ledger > div {
@@ -326,69 +346,58 @@ li[id] {
     min-width: 1rem;
     height: 0.4rem;
     margin-bottom: 0.45rem;
-    background: radial-gradient(circle, var(--front) 0.1rem, transparent 0.13rem) 100% 50% / 0.6rem 100% repeat-x;
+    background: radial-gradient(circle, var(--legend-2) 0.07rem, transparent 0.095rem) 100% 50% / 0.5rem 100% repeat-x;
   }
   .ledger dt { order: 1; }
   .ledger dd { order: 3; font-size: 3rem; line-height: 1; }
 
   /* ---------- Tags ----------
-     Anything you can press is a piece of tape, torn at both ends. Its code is
-     its own label. Pointing at it punches every hole, which is how operators
-     rubbed a row out; pressing it feeds the tape one row. */
+     Anything you can press is a plate of tape carrying its own label in code.
+     Pointing at it makes it live and punches every hole, which is how
+     operators rubbed a row out; pressing it feeds the tape one row. */
   .tag {
     position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.125rem;
     min-height: 3.25rem;
-    padding: 0.25rem 2.1rem 0.25rem 1.9rem;
+    padding: 0.1875rem 0.75rem 0.1875rem 1.25rem;
     font-weight: 700;
     line-height: 1.2;
     color: var(--ink);
+    background: var(--metal);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(0 0 0 / 0.28);
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-    transition: transform 0.16s var(--ease-feed);
-  }
-  .tag::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--tape-front);
-    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 1rem 50%);
-    transition: background-color 0.16s ease;
+    transition: transform 0.14s var(--ease-feed), background-color 0.12s ease;
   }
   .tag:active {
-    transform: translateX(6px);
-    transition-duration: 60ms;
+    transform: translateX(5px);
+    transition-duration: 50ms;
   }
   .tag .rubout {
     clip-path: inset(0 100% 0 0);
     transition: clip-path 0.12s steps(4);
   }
+  .tag:active,
+  .tag[data-held="true"] { background-color: var(--signal); }
   .tag:active .rubout,
   .tag:focus-visible .rubout,
   .tag[data-held="true"] .rubout { clip-path: inset(0); }
   @media (hover: hover) {
+    .tag:hover { background-color: var(--signal); }
     .tag:hover .rubout {
       clip-path: inset(0);
-      transition: clip-path 0.26s steps(11);
+      transition: clip-path 0.24s steps(11);
     }
   }
   .tag[data-held="true"] .rubout { transition: clip-path 1.6s steps(11); }
 
   .tag-small {
-    min-height: 2.25rem;
-    padding: 0.125rem 1.35rem 0.125rem 1.35rem;
+    min-height: 2.125rem;
+    padding: 0.125rem 1rem;
     font-size: 0.9375rem;
-  }
-  .tag-small::before {
-    clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 50%, calc(100% - 0.7rem) 100%, 0 100%, 0.7rem 50%);
-  }
-  @media (hover: hover) {
-    .tag-small:hover::before { background: var(--tape-back); }
   }
 
   /* A choice is a hole: punched when chosen. */
@@ -397,9 +406,8 @@ li[id] {
     align-items: center;
     gap: 0.6rem;
     min-height: 2.75rem;
-    font-weight: 600;
     cursor: pointer;
-    color: var(--chalk-2);
+    color: var(--legend-2);
   }
   .choice::before {
     content: "";
@@ -408,11 +416,10 @@ li[id] {
     border-radius: 50%;
     border: 2px solid currentColor;
   }
-  .choice[aria-selected="true"] { color: var(--front); }
-  .choice[aria-selected="true"]::before { background: currentColor; }
+  .choice[aria-selected="true"] { color: var(--legend); }
+  .choice[aria-selected="true"]::before { background: var(--signal); border-color: var(--signal); }
   @media (hover: hover) {
-    .choice:hover { color: var(--chalk); }
-    .choice[aria-selected="true"]:hover { color: var(--front); }
+    .choice:hover { color: var(--legend); }
   }
 
   /* ---------- Punch record ---------- */
@@ -421,12 +428,12 @@ li[id] {
     border-collapse: collapse;
     table-layout: fixed;
   }
-  .record th { font-weight: 500; text-align: left; }
-  .record .name { width: 7.25rem; padding-right: 0.75rem; font-size: 0.875rem; line-height: 1.2; }
+  .record th { font-weight: 400; text-align: left; }
+  .record .name { width: 7.25rem; padding-right: 0.75rem; font-size: 0.8125rem; line-height: 1.25; }
   .record .lane { width: 1rem; }
   .record td,
   .record thead th:not(.name) {
-    background: var(--front);
+    background: var(--metal);
     color: var(--ink);
     padding: 0;
   }
@@ -437,7 +444,7 @@ li[id] {
     aspect-ratio: 1;
     margin: auto;
     border-radius: 50%;
-    background: var(--bench);
+    background: var(--chassis);
   }
   .record .lane i { width: 0.4rem; }
   .record .source {
@@ -451,13 +458,13 @@ li[id] {
     font-weight: 700;
     white-space: nowrap;
   }
-  .record .group th { padding-top: 1.5rem; font-weight: 800; font-size: 1rem; vertical-align: bottom; }
+  .record .group th { padding-top: 1.5rem; font-weight: 700; font-size: 1rem; vertical-align: bottom; }
   @media (hover: hover) {
-    .record tbody tr:not(.group):hover td { background: var(--reverse); }
-    .record tbody tr:not(.group):hover th { color: var(--reverse); }
+    .record tbody tr:not(.group):hover td { background: var(--signal); }
+    .record tbody tr:not(.group):hover th { color: var(--signal); }
   }
   @media (min-width: 40rem) {
-    .record .name { width: 34%; font-size: 1.0625rem; }
+    .record .name { width: 34%; font-size: 1rem; }
     .record .lane { width: 3rem; }
     .record .source { height: 17rem; font-size: 1rem; }
   }
@@ -465,12 +472,12 @@ li[id] {
   /* ---------- Motion ----------
      Only tape moves. Text is simply there. A strip feeds in from the left the
      first time it is seen; with scripts off it is already in place. */
-  .feed-in > .strip { transition: translate 0.95s var(--ease-feed); }
+  .feed-in > .strip { transition: translate 0.8s var(--ease-feed), background-color 0.16s ease; }
   .js .feed-in:not(.is-visible) > .strip { translate: calc(-100% - 12rem) 0; }
 
   .hero-strip > .strip {
-    animation: feed 1s var(--ease-feed) backwards;
-    animation-delay: calc(var(--n) * 110ms);
+    animation: feed 0.9s var(--ease-feed) backwards;
+    animation-delay: calc(var(--n) * 90ms);
   }
 
   .word { animation: word 0.2s ease backwards; }
@@ -485,7 +492,7 @@ li[id] {
   }
   .window[data-on="true"] { opacity: 1; }
 
-  /* A name lights when its strand arrives. */
+  /* A name comes up when its strand arrives. */
   .js .specialist {
     opacity: 0.45;
     transition: opacity 0.25s ease var(--at);
@@ -514,7 +521,7 @@ li[id] {
 }
 
 @media (prefers-contrast: more) {
-  :root { --bench: #06281f; --bench-deep: #031a14; --ink: #000; --ink-2: #08281f; --chalk-2: var(--chalk); }
+  :root { --chassis: #0f1215; --chassis-deep: #000; --metal: #e6eaed; --ink: #000; --ink-2: #14181b; --legend-2: var(--legend); }
 }
 
 @media (forced-colors: active) {

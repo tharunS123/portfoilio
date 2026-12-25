@@ -71,7 +71,7 @@ export default function SignalistTape({ name, text }: { name: string; text: stri
     <div className="shell">
       <div className="run">
         <FeedIn>
-          <Strip as="h3" size="project" torn={false}>
+          <Strip as="h3" size="project" cut={false}>
             {name}
           </Strip>
         </FeedIn>

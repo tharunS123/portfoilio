@@ -139,7 +139,7 @@ export default function HeroTape({ text }: { text: string }) {
     <canvas
       ref={ref}
       aria-hidden
-      className="reverse mt-[-3rem] block h-[17rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing md:mt-[-7rem] md:h-[clamp(20rem,34.5vw,58rem)]"
+      className="font-mono mt-[-3rem] block h-[17rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing md:mt-[-7rem] md:h-[clamp(20rem,34.5vw,58rem)]"
     />
   );
 }

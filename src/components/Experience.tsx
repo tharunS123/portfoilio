@@ -5,11 +5,11 @@ import ByteRow from "./ByteRow";
 /** Printed on the tape itself: the feed holes run down the page beside it. */
 export default function Experience() {
   return (
-    <section id="experience" className="on-front">
+    <section id="experience" className="on-metal">
       <div className="shell">
         <div className="tracks gap-y-0 pb-[clamp(4rem,8vw,7rem)]">
           <span aria-hidden className="feed-lane" />
-          <ByteRow char="E" className="col-span-full py-[clamp(1.5rem,3.5vw,3rem)] max-lg:invisible" />
+          <ByteRow note char="E" className="col-span-full py-[clamp(1.5rem,3.5vw,3rem)] max-lg:invisible" />
           <h2 className="leader size-section b">Experience</h2>
           <p className="b t-lead mt-5 max-w-[34rem]">
             Research with industry and nonprofit partners through The Data Mine at Purdue.
@@ -20,7 +20,7 @@ export default function Experience() {
               <div aria-hidden className="perforation col-span-full mb-9 max-lg:hidden" />
               <div className="a">
                 <h3 className="leader size-entry text-balance">{role.org}</h3>
-                <p className="mt-4 font-bold">{role.dates}</p>
+                <p className="t-data mt-4 font-bold">{role.dates}</p>
                 <p className="quiet">{role.via}</p>
               </div>
               <div className="b mt-6 max-w-[42rem] lg:mt-0">
@@ -32,7 +32,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
-                <p className="t-small quiet mt-6">
+                <p className="t-data quiet mt-6">
                   <span className="sr-only">Built with: </span>
                   {role.stack.join(", ")}
                 </p>

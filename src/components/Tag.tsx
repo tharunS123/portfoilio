@@ -12,7 +12,7 @@ export function Code({ label }: { label: string }) {
     <svg
       viewBox={`0 0 ${chars.length * 10} ${ROWS * 10}`}
       className={`h-[2.8125rem] w-auto ${all ? "rubout absolute inset-0" : ""}`}
-      fill="var(--bench)"
+      fill="var(--chassis)"
     >
       {chars.map((char, x) => (
         <g key={x}>
@@ -34,7 +34,7 @@ export function Code({ label }: { label: string }) {
   );
 }
 
-/** A link you can press: a torn piece of tape. */
+/** A link you can press: a plate of tape. */
 export default function Tag({
   label,
   className = "",

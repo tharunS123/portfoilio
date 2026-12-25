@@ -8,9 +8,9 @@ import Year from "./Year";
 export default function Contact() {
   return (
     <>
-      <section id="contact" className="on-bench overflow-x-clip pb-[clamp(4rem,8vw,7rem)]">
+      <section id="contact" className="on-chassis overflow-x-clip pb-[clamp(4rem,8vw,7rem)]">
         <div className="shell">
-          <ByteRow char="C" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
+          <ByteRow note char="C" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
           <FeedIn>
             <Strip as="h2" size="hero">
               Let’s talk
@@ -36,7 +36,7 @@ export default function Contact() {
         </ContactNote>
       </section>
 
-      <footer className="bg-bench-deep text-chalk-2">
+      <footer className="bg-chassis-deep text-legend-2">
         <div className="shell t-small flex flex-col gap-1 py-6 sm:flex-row sm:justify-between">
           <p>
             © <Year /> {profile.name}

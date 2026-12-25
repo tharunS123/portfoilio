@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Besley } from "next/font/google";
+import { B612, B612_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { profile } from "@/data/resume";
 import "./globals.css";
 
 /**
- * Text: Besley, a Clarendon. The original was registered in 1845, a year before
- * punched tape first sent telegrams, and its round terminals are the shape a
- * punch leaves.
+ * Text: B612, drawn for the screens in Airbus cockpits and released as open
+ * source. Its mono cut carries data: dates, stacks and readings.
  */
-const besley = Besley({ variable: "--font-besley", subsets: ["latin"], display: "swap" });
+const b612 = B612({ variable: "--font-b612", weight: ["400", "700"], subsets: ["latin"], display: "swap" });
+const b612Mono = B612_Mono({ variable: "--font-b612-mono", weight: ["400", "700"], subsets: ["latin"], display: "swap" });
 
 /** Headings: letters made of tape holes. Built by scripts/build-tape-font.py. */
 const leaderTape = localFont({
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#083529" };
+export const viewport: Viewport = { themeColor: "#181c20" };
 
 export default function RootLayout({
   children,
@@ -61,7 +61,7 @@ export default function RootLayout({
       // Next 16 no longer overrides scroll-behavior during navigation;
       // this opts back in so the anchor nav stays smooth.
       data-scroll-behavior="smooth"
-      className={`${besley.variable} ${leaderTape.variable} ${leaderPlain.variable}`}
+      className={`${b612.variable} ${b612Mono.variable} ${leaderTape.variable} ${leaderPlain.variable}`}
       suppressHydrationWarning
     >
       <head>

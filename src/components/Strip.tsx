@@ -8,17 +8,17 @@ import type { ReactNode } from "react";
 export default function Strip({
   as: Tag = "span",
   size,
-  torn = true,
+  cut = true,
   children,
 }: {
   as?: "h2" | "h3" | "span";
   size: "hero" | "section" | "project" | "entry";
-  /** Ends in a torn point. Off when the tape carries on into a drawing. */
-  torn?: boolean;
+  /** Ends in a square cut. Off when the tape carries on into a drawing. */
+  cut?: boolean;
   children: ReactNode;
 }) {
   return (
-    <Tag className={`strip size-${size} ${torn ? "torn" : ""}`}>
+    <Tag className={`strip size-${size} ${cut ? "cut" : ""}`}>
       <span>{children}</span>
     </Tag>
   );

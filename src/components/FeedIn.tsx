@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Feeds the strip inside it in from the left the first time it is seen. The
@@ -8,6 +8,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  */
 export default function FeedIn({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -15,7 +16,7 @@ export default function FeedIn({ children, className = "" }: { children: ReactNo
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        el.classList.add("is-visible");
+        setSeen(true);
         observer.disconnect();
       },
       { rootMargin: "0px 0px -8% 0px" }
@@ -25,7 +26,7 @@ export default function FeedIn({ children, className = "" }: { children: ReactNo
   }, []);
 
   return (
-    <div ref={ref} className={`feed-in ${className}`}>
+    <div ref={ref} className={`feed-in ${seen ? "is-visible" : ""} ${className}`}>
       {children}
     </div>
   );

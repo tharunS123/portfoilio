@@ -25,7 +25,7 @@ function Links({ project }: { project: Project }) {
 function Details({ project, children }: { project: Project; children?: ReactNode }) {
   return (
     <>
-      <p className="quiet">{project.date}</p>
+      <p className="t-data quiet">{project.date}</p>
       <p className="t-strong mt-1">{project.tagline}</p>
       <p className="mt-4 text-pretty">{project.summary}</p>
       {children}
@@ -38,7 +38,7 @@ function Details({ project, children }: { project: Project; children?: ReactNode
           ))}
         </ul>
       )}
-      <p className="t-small mt-7">
+      <p className="t-data mt-7">
         <span className="sr-only">Built with: </span>
         {project.stack.join(", ")}
       </p>
@@ -51,9 +51,9 @@ function Details({ project, children }: { project: Project; children?: ReactNode
 
 export default function Work() {
   return (
-    <section id="work" className="on-bench overflow-x-clip pb-[clamp(5rem,10vw,9rem)]">
+    <section id="work" className="on-chassis overflow-x-clip pb-[clamp(5rem,10vw,9rem)]">
       <div className="shell">
-        <ByteRow char="W" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
+        <ByteRow note char="W" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
         <FeedIn>
           <Strip as="h2" size="section">
             Selected work
@@ -87,7 +87,7 @@ export default function Work() {
               <Details project={cos} />
             </div>
             {/* The transcript is dark in its own repository; here it is printed on the tape. */}
-            <div className="b on-reverse max-w-[32rem]">
+            <div className="b on-metal max-w-[32rem]">
               <Image
                 src={chiefOfStaff}
                 alt="An example /chief-of-staff run: the coordinator asks one batch of questions, then sets project defaults."
@@ -123,19 +123,19 @@ export default function Work() {
       <div className="shell mt-28">
         <h3 className="t-strong">Earlier projects</h3>
         <ul className="mt-7 space-y-12">
-          {moreProjects.map((p, i) => (
-            <li key={p.slug} id={p.slug} className={i % 2 ? "" : "reverse"}>
+          {moreProjects.map((p) => (
+            <li key={p.slug} id={p.slug}>
               <FeedIn>
                 <Strip size="entry">{p.name}</Strip>
               </FeedIn>
               <div className="tracks mt-4 gap-y-3">
                 <div className="a">
                   <p className="font-bold">{p.tagline}</p>
-                  <p className="quiet">{p.date}</p>
+                  <p className="t-data quiet">{p.date}</p>
                 </div>
                 <div className="b">
                   <p className="max-w-[40rem] text-pretty">{p.summary}</p>
-                  <p className="t-small quiet mt-3">
+                  <p className="t-data quiet mt-3">
                     <span className="sr-only">Built with: </span>
                     {p.stack.join(", ")}
                   </p>
