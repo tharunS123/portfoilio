@@ -75,7 +75,7 @@ export const featuredProjects: Project[] = [
     stats: [
       { value: "85K", label: "lines of Swift" },
       { value: "2,130", label: "automated tests" },
-      { value: "42", label: "design decision records" },
+      { value: "42", label: "architecture decision records" },
       { value: "v0.9.2", label: "public beta" },
     ],
     links: [{ label: "View on GitHub", href: "https://github.com/tharunS123/Aster" }],
@@ -216,7 +216,7 @@ export const leadership = [
   {
     title: "Member",
     org: "National Technical Honor Society",
-    dates: "Two years",
+    dates: "",
     text: "10+ volunteer hours across two years.",
   },
 ];

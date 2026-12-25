@@ -71,7 +71,7 @@ export default function Work() {
         <Reveal>
           <h2 className="t-section mb-4 text-fg">Selected work.</h2>
           <p className="t-lead mb-12 max-w-[36rem] text-fg-2 md:mb-16">
-            Things I designed, built and shipped myself.
+            Recent projects, from an on-device Mac app to a Claude Code skill.
           </p>
         </Reveal>
 
@@ -84,12 +84,12 @@ export default function Work() {
 
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6">
               {aster.stats?.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
+                // Label follows the figure visually; dt still comes first for screen readers.
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="t-caption mt-1.5 text-fg-2">{s.label}</dt>
                   <dd className="text-[1.75rem] font-semibold leading-none tracking-[-0.025em] text-fg">
                     {s.value}
                   </dd>
-                  <dd className="t-caption mt-1.5 text-fg-2">{s.label}</dd>
                 </div>
               ))}
             </dl>

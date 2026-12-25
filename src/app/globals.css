@@ -27,9 +27,9 @@
     --bg-alt: #101012;
     --card: #1c1c1e;
     --fg: #f5f5f7;
-    --fg-2: #a1a1a6; /* 7.9:1 on black, 6.6:1 on #1c1c1e */
+    --fg-2: #a1a1a6; /* 8.2:1 on black, 6.6:1 on #1c1c1e */
     --line: rgb(255 255 255 / 0.14);
-    --accent: #2997ff;
+    --accent: #2997ff; /* 5.6:1 on #1c1c1e */
     --accent-fill: #0071e3;
     --on-accent: #ffffff;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);

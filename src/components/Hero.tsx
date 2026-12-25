@@ -12,7 +12,7 @@ export default function Hero() {
 
         <p className="t-headline mb-3 text-fg-2">{profile.name}</p>
 
-        <h1 className="t-display max-w-[14ch] text-balance text-fg">{profile.headline}</h1>
+        <h1 className="t-display max-w-[20ch] text-balance text-fg">{profile.headline}</h1>
 
         <p className="t-lead mt-6 max-w-[40rem] text-pretty text-fg-2">{profile.intro}</p>
 

@@ -36,7 +36,7 @@ export default function Background() {
                 <li key={l.org} className="py-6 first:pt-2 last:pb-0">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="t-headline text-fg">{l.title}</h3>
-                    <span className="t-caption shrink-0 text-fg-2">{l.dates}</span>
+                    {l.dates && <span className="t-caption shrink-0 text-fg-2">{l.dates}</span>}
                   </div>
                   <p className="text-fg-2">{l.org}</p>
                   <p className="mt-3 text-[0.9375rem] leading-[1.47] text-pretty text-fg-2">{l.text}</p>

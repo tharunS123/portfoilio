@@ -10,7 +10,7 @@ export default function Contact() {
         <Reveal className="shell flex flex-col items-center text-center">
           <h2 className="t-display text-fg">Let&apos;s talk.</h2>
           <p className="t-lead mt-5 max-w-[34rem] text-pretty text-fg-2">
-            {profile.status}. The fastest way to reach me is email.
+            I’m looking for Summer 2027 internships and co-ops.
           </p>
 
           <a href={`mailto:${profile.email}`} className="btn btn-primary mt-10">
