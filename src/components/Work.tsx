@@ -1,189 +1,152 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { featuredProjects, moreProjects, type Project } from "@/data/resume";
-import AsterDemo from "./AsterDemo";
-import AsterWindows from "./AsterWindows";
-import NameTape from "./NameTape";
-import Reveal from "./Reveal";
-import { ArrowUpRight, Chevron } from "./icons";
+import { specialists } from "@/data/tracks";
 import chiefOfStaff from "@/assets/projects/chief-of-staff.webp";
 import signalist from "@/assets/projects/signalist.webp";
-import chiefOfStaffFan from "@/assets/projects/chief-of-staff-fan.webp";
-import signalistTicker from "@/assets/projects/signalist-ticker.webp";
+import AsterProject from "./AsterProject";
+import ByteRow from "./ByteRow";
+import ChiefTape from "./ChiefTape";
+import FeedIn from "./FeedIn";
+import SignalistTape from "./SignalistTape";
+import Strip from "./Strip";
 
 const [aster, cos, signal] = featuredProjects;
 
-function ProjectLinks({ project }: { project: Project }) {
-  return (
-    <div className="flex flex-wrap gap-x-6 gap-y-2">
-      {project.links.map((l) => (
-        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link">
-          {l.label}
-          <Chevron />
-        </a>
-      ))}
-    </div>
-  );
+function Links({ project }: { project: Project }) {
+  return project.links.map((l) => (
+    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link">
+      {l.label}
+      <span className="sr-only"> ({project.name})</span>
+    </a>
+  ));
 }
 
-function Stack({ items }: { items: string[] }) {
+function Details({ project, children }: { project: Project; children?: ReactNode }) {
   return (
-    <p className="t-caption text-fg-2">
-      <span className="sr-only">Built with: </span>
-      {items.join(" · ")}
-    </p>
-  );
-}
-
-function Eyebrow({ project }: { project: Project }) {
-  return (
-    <p className="t-caption mb-2 font-semibold text-fg-2">
-      {project.name}
-      <span className="font-normal"> · {project.date}</span>
-    </p>
+    <>
+      <p className="quiet">{project.date}</p>
+      <p className="t-strong mt-1">{project.tagline}</p>
+      <p className="mt-4 text-pretty">{project.summary}</p>
+      {children}
+      {project.points.length > 0 && (
+        <ul className="holes t-small quiet mt-7 space-y-3">
+          {project.points.map((p) => (
+            <li key={p} className="text-pretty">
+              {p}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="t-small mt-7">
+        <span className="sr-only">Built with: </span>
+        {project.stack.join(", ")}
+      </p>
+      <p className="mt-5">
+        <Links project={project} />
+      </p>
+    </>
   );
 }
 
 export default function Work() {
   return (
-    <section id="work" className="band bg-bg-alt">
+    <section id="work" className="on-bench overflow-x-clip pb-[clamp(5rem,10vw,9rem)]">
       <div className="shell">
-        <Reveal>
-          <h2 className="t-section mb-4 text-fg">Selected work.</h2>
-          <p className="t-lead mb-12 max-w-[36rem] text-fg-2 md:mb-16">
-            Recent projects, from an on-device Mac app to a Claude Code skill.
-          </p>
-        </Reveal>
+        <ByteRow char="W" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
+        <FeedIn>
+          <Strip as="h2" size="section">
+            Selected work
+          </Strip>
+        </FeedIn>
+        <div className="tracks mt-8">
+          <p className="b t-lead max-w-[34rem]">Recent projects, from an on-device Mac app to a Claude Code skill.</p>
+        </div>
+      </div>
 
-        {/* Aster: the flagship, full width */}
-        <Reveal as="article" className="card grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:p-14">
-          <div className="flex flex-col">
-            <Eyebrow project={aster} />
-            <h3 className="t-title text-fg">{aster.tagline}</h3>
-            <p className="mt-4 text-pretty text-fg-2">{aster.summary}</p>
-
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6">
+      <article id="aster" className="mt-14">
+        <AsterProject name={aster.name}>
+          <Details project={aster}>
+            <dl className="ledger mt-7 space-y-1">
               {aster.stats?.map((s) => (
-                // Label follows the figure visually; dt still comes first for screen readers.
-                <div key={s.label} className="flex flex-col-reverse">
-                  <dt className="t-caption mt-1.5 text-fg-2">{s.label}</dt>
-                  <dd className="text-[1.75rem] font-semibold leading-none tracking-[-0.025em] text-fg">
-                    {s.value}
-                  </dd>
+                <div key={s.label}>
+                  <dt className="max-w-[60%]">{s.label}</dt>
+                  <dd className="leader">{s.value}</dd>
                 </div>
               ))}
             </dl>
+          </Details>
+        </AsterProject>
+      </article>
 
-            <ul className="mt-8 space-y-3 border-t border-line pt-6 text-[0.9375rem] leading-[1.47] text-fg-2">
-              {aster.points.map((p) => (
-                <li key={p} className="text-pretty">{p}</li>
-              ))}
-            </ul>
-
-            <div className="mt-auto space-y-4 pt-8">
-              <Stack items={aster.stack} />
-              <ProjectLinks project={aster} />
+      <article id="chief-of-staff" className="mt-24">
+        <ChiefTape name={cos.name} specialists={specialists} />
+        <div className="shell mt-10">
+          <div className="tracks gap-y-10">
+            <div className="a">
+              <Details project={cos} />
+            </div>
+            {/* The transcript is dark in its own repository; here it is printed on the tape. */}
+            <div className="b on-reverse max-w-[32rem]">
+              <Image
+                src={chiefOfStaff}
+                alt="An example /chief-of-staff run: the coordinator asks one batch of questions, then sets project defaults."
+                sizes="(min-width: 1024px) 760px, 100vw"
+                className="h-auto w-full mix-blend-multiply contrast-125 grayscale invert"
+              />
             </div>
           </div>
-
-          <div className="flex min-w-0 flex-col justify-center gap-6">
-            <AsterDemo />
-            <AsterWindows />
-          </div>
-        </Reveal>
-
-        {/* Two smaller features */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Reveal as="article" delay={60} className="card flex flex-col">
-            <div className="p-7 pb-0 sm:p-10 sm:pb-0">
-              <Eyebrow project={cos} />
-              <h3 className="t-title text-fg">{cos.tagline}</h3>
-              <p className="mt-4 text-pretty text-fg-2">{cos.summary}</p>
-              <ul className="mt-5 space-y-3 text-[0.9375rem] leading-[1.47] text-fg-2">
-                {cos.points.map((p) => (
-                  <li key={p} className="text-pretty">{p}</li>
-                ))}
-              </ul>
-              <div className="mt-6 space-y-4">
-                <Stack items={cos.stack} />
-                <ProjectLinks project={cos} />
-              </div>
-            </div>
-            <div className="mt-10 flex grow flex-col justify-end">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-t-[0.875rem]">
-                <Image src={chiefOfStaffFan} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
-              </div>
-              <div className="relative h-56 overflow-hidden px-6 sm:px-8">
-                <Image
-                  src={chiefOfStaff}
-                  alt="An example /chief-of-staff run: the coordinator asks one batch of questions, then sets project defaults."
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                  placeholder="blur"
-                  className="rise h-auto w-full rounded-t-[0.875rem] shadow-[0_0_0_1px_rgb(255_255_255/0.14)]"
-                />
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal as="article" delay={120} className="card flex flex-col">
-            <div className="p-7 pb-0 sm:p-10 sm:pb-0">
-              <Eyebrow project={signal} />
-              <h3 className="t-title text-fg">{signal.tagline}</h3>
-              <p className="mt-4 text-pretty text-fg-2">{signal.summary}</p>
-              <div className="mt-6 space-y-4">
-                <Stack items={signal.stack} />
-                <ProjectLinks project={signal} />
-              </div>
-            </div>
-            <div className="mt-10 flex grow flex-col justify-end overflow-hidden">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[0.875rem]">
-                <Image src={signalistTicker} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
-              </div>
-              <div className="overflow-hidden pt-8 pl-6 sm:pl-8">
-                <Image
-                  src={signalist}
-                  alt="Signalist's dashboard: a market summary chart and a watchlist of stocks."
-                  sizes="(min-width: 1024px) 720px, 135vw"
-                  placeholder="blur"
-                  className="rise h-auto w-[135%] max-w-none rounded-tl-[0.875rem] shadow-[0_0_0_1px_rgb(255_255_255/0.14)]"
-                />
-              </div>
-            </div>
-          </Reveal>
         </div>
+      </article>
 
-        {/* Earlier projects, compact */}
-        <Reveal className="mt-16">
-          <h3 className="t-headline mb-5 text-fg">Earlier projects</h3>
-          <ul className="grid gap-6 md:grid-cols-2">
-            {moreProjects.map((p, i) => (
-              <li key={p.slug}>
-                <a
-                  href={p.links[0].href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group card flex h-full flex-col p-7 no-underline transition-transform duration-200 active:scale-[0.99] sm:p-8"
-                >
-                  <div className="-ml-7 sm:-ml-8">
-                    <NameTape name={p.name} delay={i * 90} />
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="t-headline text-fg">{p.name}</span>
-                    <span className="t-caption shrink-0 text-fg-2">{p.date}</span>
-                  </div>
-                  <span className="t-caption mt-1 text-fg-2">{p.tagline}</span>
-                  <span className="mt-4 text-[0.9375rem] leading-[1.47] text-pretty text-fg-2">{p.summary}</span>
-                  <span className="mt-auto flex items-center justify-between gap-4 pt-6">
-                    <span className="t-caption text-fg-2">{p.stack.join(" · ")}</span>
-                    <span className="flex items-center gap-1 text-[0.9375rem] text-accent">
-                      GitHub
-                      <ArrowUpRight className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+      <article id="signalist" className="mt-24">
+        <SignalistTape name={signal.name} text={signal.tagline} />
+        <div className="shell mt-6">
+          <div className="tracks gap-y-10">
+            <div className="a">
+              <Details project={signal} />
+            </div>
+            <div className="b">
+              <Image
+                src={signalist}
+                alt="Signalist's dashboard: a market summary chart and a watchlist of stocks."
+                sizes="(min-width: 1024px) 760px, 100vw"
+                placeholder="blur"
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {/* No screenshots exist for these two, so their names carry them. */}
+      <div className="shell mt-28">
+        <h3 className="t-strong">Earlier projects</h3>
+        <ul className="mt-7 space-y-12">
+          {moreProjects.map((p, i) => (
+            <li key={p.slug} id={p.slug} className={i % 2 ? "" : "reverse"}>
+              <FeedIn>
+                <Strip size="entry">{p.name}</Strip>
+              </FeedIn>
+              <div className="tracks mt-4 gap-y-3">
+                <div className="a">
+                  <p className="font-bold">{p.tagline}</p>
+                  <p className="quiet">{p.date}</p>
+                </div>
+                <div className="b">
+                  <p className="max-w-[40rem] text-pretty">{p.summary}</p>
+                  <p className="t-small quiet mt-3">
+                    <span className="sr-only">Built with: </span>
+                    {p.stack.join(", ")}
+                  </p>
+                  <p className="mt-3">
+                    <Links project={p} />
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

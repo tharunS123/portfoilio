@@ -27,8 +27,10 @@ export type TapePath = { points: Vec[]; length: number; at: number[] };
 
 /** Eight data tracks, one sprocket, a margin each side and a printed lane. */
 export const LANES = 11.4;
+/** Without the printed lane: eight tracks, one sprocket, a margin each side. */
+export const BARE_LANES = 11;
 const SPROCKET_LANE = 4;
-const DATA_LANES = [1, 2, 3, 5, 6, 7, 8, 9];
+export const DATA_LANES = [1, 2, 3, 5, 6, 7, 8, 9];
 
 const encoder = new TextEncoder();
 
@@ -39,6 +41,15 @@ export function encode(text: string): Row[] {
   return Array.from(text).flatMap((char) =>
     Array.from(encoder.encode(char), (byte, i) => ({ byte, char: i === 0 ? char : "" }))
   );
+}
+
+/** Sets track 8 so every row has an even number of holes, as 7-bit tape did. */
+export function withParity(rows: Row[]): Row[] {
+  return rows.map((row) => {
+    let odd = 0;
+    for (let bits = row.byte; bits; bits >>= 1) odd ^= bits & 1;
+    return { ...row, byte: odd ? row.byte | 0x80 : row.byte };
+  });
 }
 
 export function pathFrom(points: Vec[]): TapePath {
@@ -115,7 +126,18 @@ export type DrawOptions = {
   pose?: "standing" | "flat";
   /** Camera height for the standing pose: 0 is level, PI/2 is straight down. */
   tilt?: number;
-  /** Skip the printed characters (small sizes). */
+  /**
+   * Overrides `tilt` with a planometric view: the path is seen in true plan
+   * and the strip stands at its full width. It then lines up with a flat strip
+   * of the same width, so a heading can run straight into a drawing.
+   */
+  upright?: boolean;
+  /** Turn the tape over where this returns true for the direction of travel. */
+  turned?: (slope: number) => boolean;
+  /**
+   * Print the characters above their rows. Without the printed lane the tracks
+   * are centred on the strip, matching the Leader typeface.
+   */
   print?: boolean;
   /** Repeat the text to fill the path. Off, rows past the end are blank tape. */
   repeat?: boolean;
@@ -125,6 +147,8 @@ export type DrawOptions = {
 const LIGHT = { x: -0.55, y: 0.835 };
 
 export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
+  // Printed characters use whatever face the canvas element inherits.
+  const font = getComputedStyle(ctx.canvas).fontFamily;
   const {
     path,
     rows,
@@ -134,11 +158,14 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     until = path.length,
     pose = "standing",
     tilt = 0.62,
+    upright = false,
+    turned,
     print = true,
     repeat = true,
   } = options;
 
-  const lane = width / LANES;
+  const lane = width / (print ? LANES : BARE_LANES);
+  const base = print ? 0 : lane / 2;
   const pitch = lane; // rows sit as far apart as tracks, as on the real thing
   const last = Math.min(until, path.length);
   if (last < pitch || rows.length === 0) return;
@@ -149,8 +176,9 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
   const stops = Array.from({ length: count + 1 }, (_, i) => phase + i * pitch);
   const spots = sample(path, stops);
 
-  const flatten = pose === "standing" ? Math.sin(tilt) : 1;
-  const rise = pose === "standing" ? Math.cos(tilt) : 1;
+  const standing = pose === "standing" && !upright;
+  const flatten = standing ? Math.sin(tilt) : 1;
+  const rise = standing ? Math.cos(tilt) : 1;
 
   // Brightness at each joint, so neighbouring rows blend instead of banding.
   const facing: boolean[] = [];
@@ -160,10 +188,13 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     const dy = spots[i + 1].y - spots[i].y;
     const len = Math.hypot(dx, dy) || 1;
     const front = dx >= 0;
+    const over = turned?.(dy / (dx || 1e-6)) ?? false;
     const nx = front ? -dy / len : dy / len;
     const ny = front ? dx / len : -dx / len;
-    facing.push(front);
-    light.push(pose === "flat" ? 1 : 0.68 + 0.3 * Math.max(0, nx * LIGHT.x + ny * LIGHT.y));
+    facing.push(front !== over);
+    const lit = 0.3 * Math.max(0, nx * LIGHT.x + ny * LIGHT.y);
+    // Upright tape is full brightness where it runs straight, to match a flat strip.
+    light.push(pose === "flat" ? 1 : (upright ? 0.75 : 0.68) + lit);
   }
 
   const order = Array.from({ length: count }, (_, i) => i);
@@ -175,7 +206,7 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
   const sprocketHole = lane * 0.21;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `600 ${lane * 1.15}px ui-monospace, "SF Mono", Menlo, monospace`;
+  ctx.font = `700 ${lane * 1.15}px ${font}`;
 
   for (const i of order) {
     const a = spots[i];
@@ -216,7 +247,7 @@ export function drawTape(ctx: CanvasRenderingContext2D, options: DrawOptions) {
     const cx = pitch / 2;
     const holes = new Path2D();
     const hole = (laneIndex: number, radius: number) => {
-      const y = width - laneIndex * lane;
+      const y = width - base - laneIndex * lane;
       holes.moveTo(cx + radius, y);
       holes.arc(cx, y, radius, 0, Math.PI * 2);
     };

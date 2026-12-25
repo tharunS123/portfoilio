@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/data/resume";
-import { Close, Menu } from "./icons";
+import ByteRow from "./ByteRow";
 
 // Named for what each section holds, in page order.
 const links = [
@@ -12,17 +12,15 @@ const links = [
   { id: "background", label: "Background" },
 ];
 
+/**
+ * The tape reader the page runs under. Its lamps show the current section's
+ * initial, in the same tracks as the row of holes that opens that section.
+ */
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("top");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    // Wayfinding: highlight the section that fills the middle of the screen.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -32,11 +30,7 @@ export default function Navbar() {
       { rootMargin: "-45% 0px -50% 0px" }
     );
     document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -46,17 +40,12 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const initial = active === "top" ? profile.shortName[0] : active[0].toUpperCase();
+
   return (
-    <header
-      className={`material fixed inset-x-0 top-0 z-50 ${scrolled || open ? "scroll-edge" : ""}`}
-    >
-      <span aria-hidden className="page-progress" />
-      <nav aria-label="Main" className="shell flex h-12 items-center justify-between">
-        <a
-          href="#top"
-          onClick={() => setOpen(false)}
-          className="text-[0.9375rem] font-semibold tracking-[-0.016em] text-fg no-underline active:opacity-60"
-        >
+    <header className="sticky top-0 z-50 bg-bench-deep text-chalk">
+      <nav aria-label="Main" className="shell flex h-13 items-center justify-between gap-6">
+        <a href="#top" onClick={() => setOpen(false)} className="font-extrabold tracking-[-0.01em] no-underline">
           <span className="sm:hidden">{profile.shortName}</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
@@ -67,19 +56,14 @@ export default function Navbar() {
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className={`t-caption no-underline transition-colors hover:text-fg active:opacity-60 ${
-                  active === id ? "text-fg" : "text-fg-2"
-                }`}
+                className="t-small font-semibold decoration-front decoration-dotted decoration-[0.2em] underline-offset-[0.35em] hover:underline aria-[current]:text-front aria-[current]:underline"
               >
                 {label}
               </a>
             </li>
           ))}
           <li>
-            <a
-              href="#contact"
-              className="btn btn-primary btn-sm"
-            >
+            <a href="#contact" className="tag tag-small">
               Contact
             </a>
           </li>
@@ -88,32 +72,30 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="-mr-2 flex size-11 items-center justify-center text-fg active:opacity-60 md:hidden"
+          className="-mr-2 min-h-11 px-2 font-bold underline decoration-dotted decoration-[0.2em] underline-offset-[0.35em] md:hidden"
         >
-          {open ? <Close /> : <Menu />}
+          {open ? "Close" : "Menu"}
         </button>
       </nav>
 
-      {/* Mobile sheet: grows down from the bar that opened it and leaves the
-          same way, so enter and exit share one path. */}
+      {/* Grows down out of the reader and goes back the same way. */}
       <div
         id="mobile-menu"
         inert={!open || undefined}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none md:hidden ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
-          <ul className="shell pt-2 pb-6">
+          <ul className="shell pb-4">
             {[...links, { id: "contact", label: "Contact" }].map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center border-b border-line text-[1.0625rem] font-medium text-fg no-underline active:opacity-60"
+                  className="flex h-12 items-center text-xl font-bold no-underline"
                 >
                   {label}
                 </a>
@@ -121,6 +103,10 @@ export default function Navbar() {
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="shell pb-1.5">
+        <ByteRow char={initial} className="lamps" />
       </div>
     </header>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useCanvas } from "@/hooks/useCanvas";
 import { clamp, drawShadow, drawTape, encode, LANES, pathFromTurns, readPalette } from "@/lib/tape";
-import { Mail } from "./icons";
+import { Code } from "./Tag";
 
 const TILT = 0.6;
 const RESTING = "Let's talk.";
@@ -12,7 +12,7 @@ const RESTING = "Let's talk.";
  * The end of the tape. Type a note and it is punched as you go; the button
  * opens an email with the same note in it. Nothing is sent from this page.
  */
-export default function ContactNote({ email }: { email: string }) {
+export default function ContactNote({ email, children }: { email: string; children: ReactNode }) {
   const [note, setNote] = useState("");
   const text = useRef(RESTING);
   const wake = useRef<() => void>(() => {});
@@ -87,27 +87,32 @@ export default function ContactNote({ email }: { email: string }) {
 
   return (
     <>
-      <canvas ref={ref} aria-hidden className="mt-4 block h-52 w-full sm:h-64" />
+      <canvas ref={ref} aria-hidden className="mt-2 block h-52 w-full sm:h-64" />
 
-      <div className="shell flex flex-col items-center">
-        <label htmlFor="note" className="t-caption mt-2 font-medium text-fg-2">
-          Type a note and it’s punched into the tape, one letter per row.
-        </label>
-        <input
-          id="note"
-          type="text"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          maxLength={160}
-          autoComplete="off"
-          enterKeyHint="done"
-          placeholder="Hi Tharun, …"
-          className="mt-3 h-12 w-full max-w-[26rem] rounded-full border border-[color-mix(in_srgb,var(--fg)_48%,transparent)] bg-bg px-5 text-center text-[1.0625rem] text-fg placeholder:text-fg-2"
-        />
-        <a href={href} className="btn btn-primary mt-4">
-          <Mail size={18} />
-          {note.trim() ? "Email this note" : "Email me"}
-        </a>
+      <div className="shell">
+        <div className="tracks gap-y-10">
+          <div className="a">{children}</div>
+          <div className="b">
+            <label htmlFor="note" className="font-bold">
+              Type a note and it’s punched into the tape, one letter per row.
+            </label>
+            <input
+              id="note"
+              type="text"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              maxLength={160}
+              autoComplete="off"
+              enterKeyHint="done"
+              placeholder="Hi Tharun, …"
+              className="mt-4 block h-14 w-full max-w-[40rem] rounded-none border-b-4 border-dotted border-front bg-bench-deep px-4 text-lg text-chalk placeholder:text-chalk-2"
+            />
+            <a href={href} className="tag mt-6">
+              {note.trim() ? "Email this note" : "Email me"}
+              <Code label={note.trim() || "Email me"} />
+            </a>
+          </div>
+        </div>
       </div>
     </>
   );

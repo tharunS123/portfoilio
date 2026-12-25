@@ -1,13 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Besley } from "next/font/google";
+import localFont from "next/font/local";
 import { profile } from "@/data/resume";
 import "./globals.css";
 
-// Apple devices render SF Pro from the system stack; Inter covers the rest.
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
+/**
+ * Text: Besley, a Clarendon. The original was registered in 1845, a year before
+ * punched tape first sent telegrams, and its round terminals are the shape a
+ * punch leaves.
+ */
+const besley = Besley({ variable: "--font-besley", subsets: ["latin"], display: "swap" });
+
+/** Headings: letters made of tape holes. Built by scripts/build-tape-font.py. */
+const leaderTape = localFont({
+  src: "../fonts/leader-tape.woff2",
+  variable: "--font-leader-tape",
+  display: "block",
+  adjustFontFallback: false,
+});
+const leaderPlain = localFont({
+  src: "../fonts/leader-plain.woff2",
+  variable: "--font-leader-plain",
+  display: "block",
+  adjustFontFallback: false,
 });
 
 const description = `${profile.name}: ${profile.headline} ${profile.intro}`;
@@ -33,12 +48,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#083529" };
 
 export default function RootLayout({
   children,
@@ -51,12 +61,12 @@ export default function RootLayout({
       // Next 16 no longer overrides scroll-behavior during navigation;
       // this opts back in so the anchor nav stays smooth.
       data-scroll-behavior="smooth"
-      className={inter.variable}
+      className={`${besley.variable} ${leaderTape.variable} ${leaderPlain.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Marks JS as running before first paint, so reveal-on-scroll only
-            hides content when it can also show it again. */}
+        {/* Marks JS as running before first paint, so strips only wait off
+            screen when a script can also feed them in. */}
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js')",

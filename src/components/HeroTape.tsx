@@ -94,8 +94,8 @@ export default function HeroTape({ text }: { text: string }) {
           const overhang = strip * 0.6;
           path = pathFromTurns(
             wide ? WIDE : NARROW,
-            { x: -overhang, y: floor(wide ? width * 0.125 : height * 0.28) },
-            { x: width + overhang, y: floor(wide ? width * 0.142 : height * 0.34) }
+            { x: -overhang, y: floor(wide ? width * 0.143 : height * 0.28) },
+            { x: width + overhang, y: floor(wide ? width * 0.16 : height * 0.34) }
           );
         }
 
@@ -139,7 +139,7 @@ export default function HeroTape({ text }: { text: string }) {
     <canvas
       ref={ref}
       aria-hidden
-      className="absolute inset-x-0 bottom-0 h-[19rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[clamp(20rem,33vw,56rem)]"
+      className="reverse mt-[-3rem] block h-[17rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing md:mt-[-7rem] md:h-[clamp(20rem,34.5vw,58rem)]"
     />
   );
 }
