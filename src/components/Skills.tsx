@@ -11,8 +11,8 @@ export default function Skills() {
 
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((group, i) => (
-            <Reveal key={group.group} delay={i * 60}>
-              <h3 className="t-headline border-t border-line pt-5 text-fg">{group.group}</h3>
+            <Reveal key={group.group} delay={i * 60} className="rule relative">
+              <h3 className="t-headline pt-5 text-fg">{group.group}</h3>
               <ul className="mt-4 space-y-2 text-fg-2">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>

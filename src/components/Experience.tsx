@@ -12,13 +12,13 @@ export default function Experience() {
           </p>
         </Reveal>
 
-        <ol className="border-t border-line">
+        <ol>
           {experience.map((role, i) => (
             <Reveal
               as="li"
               key={role.org}
               delay={i * 60}
-              className="grid gap-x-12 gap-y-3 border-b border-line py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:py-12"
+              className="rule relative grid gap-x-12 gap-y-3 py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:py-12"
             >
               <div>
                 <p className="t-caption font-medium text-fg">{role.dates}</p>

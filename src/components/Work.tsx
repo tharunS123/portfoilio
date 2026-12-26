@@ -1,37 +1,16 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { featuredProjects, moreProjects, type Project } from "@/data/resume";
+import AsterDemo from "./AsterDemo";
+import AsterWindows from "./AsterWindows";
+import NameTape from "./NameTape";
 import Reveal from "./Reveal";
 import { ArrowUpRight, Chevron } from "./icons";
-import asterLight from "@/assets/projects/aster-light.webp";
-import asterDark from "@/assets/projects/aster-dark.webp";
-import pillLight from "@/assets/projects/aster-pill-light.webp";
-import pillDark from "@/assets/projects/aster-pill-dark.webp";
 import chiefOfStaff from "@/assets/projects/chief-of-staff.webp";
 import signalist from "@/assets/projects/signalist.webp";
+import chiefOfStaffFan from "@/assets/projects/chief-of-staff-fan.webp";
+import signalistTicker from "@/assets/projects/signalist-ticker.webp";
 
 const [aster, cos, signal] = featuredProjects;
-
-/** A screenshot that swaps with the system appearance. */
-function Themed({
-  light,
-  dark,
-  alt,
-  sizes,
-  className = "",
-}: {
-  light: StaticImageData;
-  dark: StaticImageData;
-  alt: string;
-  sizes: string;
-  className?: string;
-}) {
-  return (
-    <>
-      <Image src={light} alt={alt} sizes={sizes} placeholder="blur" className={`dark:hidden ${className}`} />
-      <Image src={dark} alt={alt} sizes={sizes} placeholder="blur" className={`hidden dark:block ${className}`} />
-    </>
-  );
-}
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -106,25 +85,9 @@ export default function Work() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center gap-5">
-            <div className="shot">
-              <Themed
-                light={asterLight}
-                dark={asterDark}
-                alt="Aster's welcome screen: “Speak. It's written.”, with a note that recognition runs on the Mac."
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="mx-auto w-[88%] max-w-[26rem] overflow-hidden rounded-full">
-              <Themed
-                light={pillLight}
-                dark={pillDark}
-                alt="Aster's floating status pill showing dictated text marked as inserted."
-                sizes="420px"
-                className="h-auto w-full"
-              />
-            </div>
+          <div className="flex min-w-0 flex-col justify-center gap-6">
+            <AsterDemo />
+            <AsterWindows />
           </div>
         </Reveal>
 
@@ -145,14 +108,17 @@ export default function Work() {
                 <ProjectLinks project={cos} />
               </div>
             </div>
-            <div className="mt-auto px-7 pt-10 sm:px-10">
-              <div className="relative h-64 overflow-hidden rounded-t-[0.875rem] shadow-[0_0_0_1px_var(--line)]">
+            <div className="mt-10 flex grow flex-col justify-end">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-t-[0.875rem]">
+                <Image src={chiefOfStaffFan} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
+              </div>
+              <div className="relative h-56 overflow-hidden px-6 sm:px-8">
                 <Image
                   src={chiefOfStaff}
                   alt="An example /chief-of-staff run: the coordinator asks one batch of questions, then sets project defaults."
                   sizes="(min-width: 1024px) 480px, 100vw"
                   placeholder="blur"
-                  className="h-auto w-full"
+                  className="rise h-auto w-full rounded-t-[0.875rem] shadow-[0_0_0_1px_rgb(255_255_255/0.14)]"
                 />
               </div>
             </div>
@@ -168,14 +134,17 @@ export default function Work() {
                 <ProjectLinks project={signal} />
               </div>
             </div>
-            <div className="mt-auto pt-10 pl-7 sm:pl-10">
-              <div className="overflow-hidden rounded-tl-[0.875rem] shadow-[0_0_0_1px_var(--line)]">
+            <div className="mt-10 flex grow flex-col justify-end overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[0.875rem]">
+                <Image src={signalistTicker} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="rise object-cover" />
+              </div>
+              <div className="overflow-hidden pt-8 pl-6 sm:pl-8">
                 <Image
                   src={signalist}
                   alt="Signalist's dashboard: a market summary chart and a watchlist of stocks."
-                  sizes="(min-width: 1024px) 520px, 100vw"
+                  sizes="(min-width: 1024px) 720px, 135vw"
                   placeholder="blur"
-                  className="h-auto w-[135%] max-w-none"
+                  className="rise h-auto w-[135%] max-w-none rounded-tl-[0.875rem] shadow-[0_0_0_1px_rgb(255_255_255/0.14)]"
                 />
               </div>
             </div>
@@ -186,7 +155,7 @@ export default function Work() {
         <Reveal className="mt-16">
           <h3 className="t-headline mb-5 text-fg">Earlier projects</h3>
           <ul className="grid gap-6 md:grid-cols-2">
-            {moreProjects.map((p) => (
+            {moreProjects.map((p, i) => (
               <li key={p.slug}>
                 <a
                   href={p.links[0].href}
@@ -194,6 +163,9 @@ export default function Work() {
                   rel="noopener noreferrer"
                   className="group card flex h-full flex-col p-7 no-underline transition-transform duration-200 active:scale-[0.99] sm:p-8"
                 >
+                  <div className="-ml-7 sm:-ml-8">
+                    <NameTape name={p.name} delay={i * 90} />
+                  </div>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="t-headline text-fg">{p.name}</span>
                     <span className="t-caption shrink-0 text-fg-2">{p.date}</span>
