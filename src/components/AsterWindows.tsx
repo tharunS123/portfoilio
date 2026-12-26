@@ -37,6 +37,8 @@ const windows: { id: string; label: string; src: StaticImageData; alt: string }[
 /** Real windows from the app, one at a time. */
 export default function AsterWindows() {
   const [active, setActive] = useState(0);
+  // The other three are only fetched once someone reaches for the switcher.
+  const [reached, setReached] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -55,7 +57,7 @@ export default function AsterWindows() {
 
   return (
     <div>
-      <div className="shot relative aspect-[2080/1360] bg-black">
+      <div className="relative aspect-[2080/1360] overflow-hidden bg-black">
         {windows.map((w, i) => (
           <div
             key={w.id}
@@ -66,13 +68,16 @@ export default function AsterWindows() {
             data-on={i === active}
             className="window absolute inset-0"
           >
-            <Image
-              src={w.src}
-              alt={w.alt}
-              fill
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover object-top"
-            />
+            {(reached || i === 0) && (
+              <Image
+                src={w.src}
+                alt={w.alt}
+                fill
+                loading={i === 0 ? "lazy" : "eager"}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                className="object-cover object-top"
+              />
+            )}
           </div>
         ))}
       </div>
@@ -81,13 +86,10 @@ export default function AsterWindows() {
         role="tablist"
         aria-label="Aster windows"
         onKeyDown={onKeyDown}
-        className="relative mt-4 grid grid-cols-4 rounded-full bg-[color-mix(in_srgb,var(--fg)_5%,transparent)] p-1"
+        onPointerEnter={() => setReached(true)}
+        onFocus={() => setReached(true)}
+        className="mt-2 flex flex-wrap gap-x-7"
       >
-        <span
-          aria-hidden
-          className="segment absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/4)] rounded-full bg-card shadow-[0_1px_3px_rgb(0_0_0/0.16)] dark:bg-[#48484a]"
-          style={{ transform: `translateX(${active * 100}%)` }}
-        />
         {windows.map((w, i) => (
           <button
             key={w.id}
@@ -101,9 +103,7 @@ export default function AsterWindows() {
             aria-controls={`aster-${w.id}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`t-caption relative min-h-9 cursor-pointer rounded-full font-medium transition-colors duration-200 ${
-              i === active ? "text-fg" : "text-fg-2 hover:text-fg"
-            }`}
+            className="choice"
           >
             {w.label}
           </button>
