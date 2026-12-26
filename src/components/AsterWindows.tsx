@@ -37,6 +37,8 @@ const windows: { id: string; label: string; src: StaticImageData; alt: string }[
 /** Real windows from the app, one at a time. */
 export default function AsterWindows() {
   const [active, setActive] = useState(0);
+  // The other three are only fetched once someone reaches for the switcher.
+  const [reached, setReached] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -66,13 +68,16 @@ export default function AsterWindows() {
             data-on={i === active}
             className="window absolute inset-0"
           >
-            <Image
-              src={w.src}
-              alt={w.alt}
-              fill
-              sizes="(min-width: 1024px) 760px, 100vw"
-              className="object-cover object-top"
-            />
+            {(reached || i === 0) && (
+              <Image
+                src={w.src}
+                alt={w.alt}
+                fill
+                loading={i === 0 ? "lazy" : "eager"}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                className="object-cover object-top"
+              />
+            )}
           </div>
         ))}
       </div>
@@ -81,6 +86,8 @@ export default function AsterWindows() {
         role="tablist"
         aria-label="Aster windows"
         onKeyDown={onKeyDown}
+        onPointerEnter={() => setReached(true)}
+        onFocus={() => setReached(true)}
         className="mt-2 flex flex-wrap gap-x-7"
       >
         {windows.map((w, i) => (

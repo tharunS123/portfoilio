@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useCanvas } from "@/hooks/useCanvas";
-import { clamp, drawShadow, drawTape, encode, LANES, pathFromTurns, readPalette } from "@/lib/tape";
+import { clamp, drawShadow, drawTape, encode, LANES, pathFromTurns, readPalette, type TapePath } from "@/lib/tape";
 import { Code } from "./Tag";
 
 const TILT = 0.6;
@@ -27,6 +27,8 @@ export default function ContactNote({ email, children }: { email: string; childr
     let rows = encode(RESTING);
     let position = 0; // rows punched, eased toward rows.length
     let last = 0;
+    let path: TapePath | null = null;
+    let drawnAt = 0;
 
     return {
       setup(_, invalidate) {
@@ -49,15 +51,18 @@ export default function ContactNote({ email, children }: { email: string; childr
         const strip = clamp(width * 0.1, 84, 132);
         const pitch = strip / LANES;
         const floor = (y: number) => y / Math.sin(TILT);
-        const path = pathFromTurns(
-          [
-            { at: 0.2, spread: 0.14, angle: -0.5 },
-            { at: 0.5, spread: 0.16, angle: 0.95 },
-            { at: 0.8, spread: 0.14, angle: -0.7 },
-          ],
-          { x: -strip, y: floor(height * 0.72) },
-          { x: width + strip, y: floor(height * 0.76) }
-        );
+        if (!path || drawnAt !== width) {
+          drawnAt = width;
+          path = pathFromTurns(
+            [
+              { at: 0.2, spread: 0.14, angle: -0.5 },
+              { at: 0.5, spread: 0.16, angle: 0.95 },
+              { at: 0.8, spread: 0.14, angle: -0.7 },
+            ],
+            { x: -strip, y: floor(height * 0.72) },
+            { x: width + strip, y: floor(height * 0.76) }
+          );
+        }
 
         drawShadow(ctx, path, {
           tilt: TILT,
@@ -87,7 +92,7 @@ export default function ContactNote({ email, children }: { email: string; childr
 
   return (
     <>
-      <canvas ref={ref} aria-hidden className="font-mono mt-2 block h-52 w-full sm:h-64" />
+      <canvas ref={ref} aria-hidden className="mt-2 block h-52 w-full sm:h-64" />
 
       <div className="shell">
         <div className="tracks gap-y-10">

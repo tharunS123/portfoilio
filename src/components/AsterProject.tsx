@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useCanvas } from "@/hooks/useCanvas";
-import { clamp, drawTape, easeInOut, encode, mix, pathFrom, readPalette } from "@/lib/tape";
+import { clamp, drawTape, easeInOut, encode, pathFrom, readPalette } from "@/lib/tape";
 import listeningPill from "@/assets/projects/aster-pill-listening.webp";
 import insertedPill from "@/assets/projects/aster-pill-inserted.webp";
 import AsterWindows from "./AsterWindows";
@@ -102,7 +102,6 @@ export default function AsterProject({ name, children }: { name: string; childre
           return { x: t * (width + strip), y: floor + envelope * wave * reach };
         });
         const path = pathFrom(points);
-        const palette = readPalette(styles);
         const arrived = still ? 1 : enteredAt ? clamp((now - enteredAt - 350) / 1000) : 0;
 
         drawTape(ctx, {
@@ -112,7 +111,8 @@ export default function AsterProject({ name, children }: { name: string; childre
           upright: true,
           print: false,
           until: path.length * easeInOut(arrived),
-          palette: { ...palette, front: mix(palette.front, palette.back, live) },
+          palette: readPalette(styles),
+          live,
         });
         const moving = arrived < 1 || listening.current || live > 0.004 || Math.abs(level - QUIET) > 0.004;
         return !still && enteredAt > 0 && moving;

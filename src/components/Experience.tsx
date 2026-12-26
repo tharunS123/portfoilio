@@ -20,7 +20,7 @@ export default function Experience() {
               <div aria-hidden className="perforation col-span-full mb-9 max-lg:hidden" />
               <div className="a">
                 <h3 className="leader size-entry text-balance">{role.org}</h3>
-                <p className="t-data mt-4 font-bold">{role.dates}</p>
+                <p className="t-data mt-4">{role.dates}</p>
                 <p className="quiet">{role.via}</p>
               </div>
               <div className="b mt-6 max-w-[42rem] lg:mt-0">

@@ -9,7 +9,7 @@ import "./globals.css";
  * source. Its mono cut carries data: dates, stacks and readings.
  */
 const b612 = B612({ variable: "--font-b612", weight: ["400", "700"], subsets: ["latin"], display: "swap" });
-const b612Mono = B612_Mono({ variable: "--font-b612-mono", weight: ["400", "700"], subsets: ["latin"], display: "swap" });
+const b612Mono = B612_Mono({ variable: "--font-b612-mono", weight: "400", subsets: ["latin"], display: "swap", preload: false });
 
 /** Headings: letters made of tape holes. Built by scripts/build-tape-font.py. */
 const leaderTape = localFont({
@@ -22,6 +22,7 @@ const leaderPlain = localFont({
   src: "../fonts/leader-plain.woff2",
   variable: "--font-leader-plain",
   display: "block",
+  preload: false, // nothing above the fold uses it
   adjustFontFallback: false,
 });
 

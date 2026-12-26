@@ -86,13 +86,13 @@ export default function Work() {
             <div className="a">
               <Details project={cos} />
             </div>
-            {/* The transcript is dark in its own repository; here it is printed on the tape. */}
+            {/* Dark in its own repository; this copy is recoloured to look printed on the metal. */}
             <div className="b on-metal max-w-[32rem]">
               <Image
                 src={chiefOfStaff}
                 alt="An example /chief-of-staff run: the coordinator asks one batch of questions, then sets project defaults."
-                sizes="(min-width: 1024px) 760px, 100vw"
-                className="h-auto w-full mix-blend-multiply contrast-125 grayscale invert"
+                sizes="(min-width: 640px) 512px, 100vw"
+                className="h-auto w-full"
               />
             </div>
           </div>
