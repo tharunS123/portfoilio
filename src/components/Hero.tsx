@@ -9,7 +9,7 @@ const lines = [words.slice(0, 3), words.slice(3, 4), words.slice(4)].map((line) 
 
 export default function Hero() {
   return (
-    <section id="top" className="on-chassis overflow-x-clip pt-[clamp(1.25rem,3.5vw,2.75rem)]">
+    <section id="top" className="on-chassis overflow-x-clip pt-[clamp(2.25rem,5vw,4.5rem)]">
       <div className="shell">
         <h1 className="space-y-[clamp(0.375rem,0.9vw,0.75rem)]">
           {lines.map((line, i) => (

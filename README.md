@@ -24,8 +24,8 @@ The site is a tape reader: aluminised punched tape running through a gunmetal in
 1. **Orange means live.** It is the colour of flight-test wiring, and it marks what is lit, selected, held or moving. The only other place it appears is the reverse of the tape and the line under a link. Everything else is metal, panel or print.
 2. **Every hole shows the panel.** Headings on tape, section markers and the skills record all follow it.
 3. **Headings are punched.** They are set in Leader, a typeface made for this site from tape holes, the way operators labelled real tape. It is ordinary text: selectable, and read normally by screen readers. Text is set in B612, drawn for Airbus cockpit screens, and data (dates, stacks, readings) in its mono cut.
-4. **The grid is the tape's.** Eight tracks, with the feed holes after the third. Sections, the reader's lamps and the skills record all sit on it.
-5. **Sections open with a byte.** A row of holes gives the section's initial in ASCII, with its reading printed beside it, and the lamps under the navigation show the same byte while you are in it.
+4. **The grid is the tape's.** Eight tracks, with the feed holes after the third. Sections and the skills record both sit on it.
+5. **Sections open with a byte.** A row of holes gives the section's initial in ASCII, with its reading printed beside it.
 6. **Anything you can press is a plate of tape carrying its own label in code.** Pointing at it makes it live and punches every hole, which is how operators rubbed out a row; pressing it feeds the tape forward.
 
 There is one appearance rather than a light and a dark theme.
@@ -34,6 +34,7 @@ There is one appearance rather than a light and a dark theme.
 
 | Where | What it does |
 | --- | --- |
+| Top edge | A slim tape feeds in from the left as you scroll, showing how far down the page you are. There is no navigation bar. |
 | Hero | The headline over three strips, then a live ribbon punched with the same words in ASCII. It feeds as you scroll; you can grab and throw it. |
 | Aster | The name's tape runs on into a waveform. Hold the button and it goes live and folds with the voice; let go and the sentence is written. No microphone is used. |
 | Chief of Staff | The name's tape is slit along its eight tracks, one per specialist. |

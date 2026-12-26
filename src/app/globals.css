@@ -92,7 +92,7 @@ body {
 section[id],
 article[id],
 li[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 2rem;
 }
 
 @layer components {
@@ -154,6 +154,32 @@ li[id] {
     background: radial-gradient(circle, var(--chassis) 0.1rem, transparent 0.125rem) 0 50% / 0.5rem 100% repeat-x;
   }
 
+  /* ---------- Progress ----------
+     A thin tape along the top edge. It is moved, not stretched, so its feed
+     holes travel with it. The groove it runs in stays dark, so it reads over
+     both panel and metal. */
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: 0.5rem;
+    overflow: hidden;
+    background: var(--chassis-deep);
+    pointer-events: none;
+  }
+  .progress > div {
+    height: 100%;
+    background: radial-gradient(circle, var(--chassis-deep) 0.09rem, transparent 0.12rem) 0 50% / 0.5rem 100% repeat-x
+      var(--signal);
+    transform: translateX(-100%);
+  }
+  @supports (animation-timeline: scroll()) {
+    .progress > div {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
   /* ---------- Section marker ----------
      One row of the page's own tape: the section's initial, in ASCII. */
   .byte {
@@ -174,15 +200,6 @@ li[id] {
   .on-chassis .byte i { background: var(--metal); }
   /* A section that is tape already has feed holes running through this row. */
   .on-metal .byte .feed-hole { visibility: hidden; }
-
-  /* The same row as lamps on the reader. Unlit lamps stay visible. */
-  .lamps { --dot: 0.5rem; }
-  .lamps.byte i {
-    background: var(--signal);
-    transition: opacity 0.18s ease calc(var(--n) * 22ms);
-  }
-  .lamps.byte i[data-bit="0"] { visibility: visible; background: var(--legend); opacity: 0.18; }
-  .lamps.byte i.feed-hole { width: 0.25rem; background: var(--legend); opacity: 0.35; }
 
   /* What the row says, for anyone who doesn't read ASCII. */
   .byte-note {
@@ -394,12 +411,6 @@ li[id] {
   }
   .tag[data-held="true"] .rubout { transition: clip-path 1.6s steps(11); }
 
-  .tag-small {
-    min-height: 2.125rem;
-    padding: 0.125rem 1rem;
-    font-size: 0.9375rem;
-  }
-
   /* A choice is a hole: punched when chosen. */
   .choice {
     display: inline-flex;
@@ -500,6 +511,10 @@ li[id] {
   .js [data-sent="true"] .specialist { opacity: 1; }
 }
 
+@keyframes progress {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
 @keyframes feed {
   from { translate: calc(-100% - 12rem) 0; }
 }
@@ -517,7 +532,9 @@ li[id] {
   .js .feed-in:not(.is-visible) > .strip { translate: none; }
   .tag, .tag .rubout, .tag[data-held="true"] .rubout { transition: none; }
   .tag:active { transform: none; }
-  .lamps.byte i, .js .specialist { transition-delay: 0s; }
+  /* Nothing is moving, so nothing is live: a still strip of bare metal. */
+  .progress > div { animation: none; transform: none; background-color: var(--metal); }
+  .js .specialist { transition-delay: 0s; }
 }
 
 @media (prefers-contrast: more) {
@@ -527,4 +544,5 @@ li[id] {
 @media (forced-colors: active) {
   .byte i, .record i, .choice[aria-selected="true"]::before { forced-color-adjust: none; background: CanvasText; }
   .tag { border: 2px solid LinkText; }
+  .progress { forced-color-adjust: none; }
 }

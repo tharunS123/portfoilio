@@ -5,9 +5,7 @@
  */
 export default function ByteRow({ char, note = false, className = "" }: { char: string; note?: boolean; className?: string }) {
   const byte = char.charCodeAt(0);
-  const hole = (bit: number) => (
-    <i key={bit} data-bit={(byte >> bit) & 1} style={{ "--n": bit } as React.CSSProperties} />
-  );
+  const hole = (bit: number) => <i key={bit} data-bit={(byte >> bit) & 1} />;
   return (
     <div aria-hidden className={`byte relative ${className}`}>
       {[0, 1, 2].map(hole)}
