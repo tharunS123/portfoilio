@@ -18,16 +18,14 @@ export type Scene = {
   draw: (frame: Frame) => boolean | void;
   /** Called once, the first time the canvas is on screen. */
   onEnter?: () => void;
-  /** Redraw while the page scrolls. */
-  scroll?: boolean;
   /** Extra listeners; return a cleanup. `invalidate` schedules a frame. */
   setup?: (canvas: HTMLCanvasElement, invalidate: () => void) => (() => void) | void;
 };
 
 /**
- * Runs a canvas scene on demand. Frames are only drawn when something changed
- * and the canvas is on screen, so an idle page costs nothing. Resizing and
- * light or dark switches redraw by themselves.
+ * Runs a canvas scene on demand. A frame is only drawn when something in the
+ * scene changed and the canvas is on screen; scrolling never draws one, so the
+ * browser can move the finished picture by itself. Resizing redraws.
  *
  * `create` runs once, on mount; put the scene's own state in its closure.
  */
@@ -42,21 +40,23 @@ export function useCanvas(create: () => Scene): RefObject<HTMLCanvasElement | nu
 
     const scene = createRef.current();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const dark = window.matchMedia("(prefers-color-scheme: dark)");
     const styles = getComputedStyle(canvas);
     let frame = 0;
     let visible = false;
     let entered = false;
+    let stale = true;
     let width = 0;
     let height = 0;
 
     const invalidate = () => {
+      stale = true;
       if (visible && !frame) frame = requestAnimationFrame(render);
     };
 
     function render(now: number) {
       frame = 0;
       if (!width || !height || !ctx) return;
+      stale = false;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, width, height);
@@ -69,6 +69,7 @@ export function useCanvas(create: () => Scene): RefObject<HTMLCanvasElement | nu
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
+      stale = true;
       // Setting the size clears the canvas; repaint now rather than flash.
       if (visible) render(performance.now());
     });
@@ -80,26 +81,24 @@ export function useCanvas(create: () => Scene): RefObject<HTMLCanvasElement | nu
         if (visible && !entered && entry.intersectionRatio >= 0.35) {
           entered = true;
           scene.onEnter?.();
+          stale = true;
         }
-        invalidate();
+        if (visible && stale) invalidate();
       },
       { threshold: [0, 0.35] }
     );
     seen.observe(canvas);
 
     const cleanup = scene.setup?.(canvas, invalidate);
-    if (scene.scroll) window.addEventListener("scroll", invalidate, { passive: true });
     reduced.addEventListener("change", invalidate);
-    dark.addEventListener("change", invalidate);
+    document.fonts?.ready.then(invalidate);
 
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       seen.disconnect();
       cleanup?.();
-      window.removeEventListener("scroll", invalidate);
       reduced.removeEventListener("change", invalidate);
-      dark.removeEventListener("change", invalidate);
     };
   }, []);
 

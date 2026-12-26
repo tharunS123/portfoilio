@@ -1,49 +1,46 @@
 import { education, leadership } from "@/data/resume";
-import Reveal from "./Reveal";
+import ByteRow from "./ByteRow";
 
+/** Printed on the tape, like Experience. */
 export default function Background() {
   return (
-    <section id="background" className="band bg-bg">
+    <section id="background" className="on-metal">
       <div className="shell">
-        <Reveal>
-          <h2 className="t-section mb-12 text-fg md:mb-16">Background.</h2>
-        </Reveal>
+        <div className="tracks pb-[clamp(4rem,8vw,7rem)]">
+          <span aria-hidden className="feed-lane" />
+          <ByteRow note char="B" className="col-span-full py-[clamp(1.5rem,3.5vw,3rem)] max-lg:invisible" />
+          <h2 className="leader size-section b">Background</h2>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Reveal className="rounded-[1.75rem] bg-bg-alt p-7 sm:p-10">
-            <p className="t-caption font-semibold text-fg-2">Education</p>
-            <h3 className="t-title mt-2 text-fg">{education.school}</h3>
-            <p className="mt-2 text-fg">{education.degree}</p>
-            <p className="text-fg-2">
-              {education.college} · {education.graduation}
-            </p>
-            <div className="mt-8 border-t border-line pt-6">
-              <p className="t-caption font-semibold text-fg-2">Relevant coursework</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {education.coursework.map((c) => (
-                  <li key={c} className="t-caption rounded-full bg-card px-3 py-1.5 text-fg">
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={60} className="rounded-[1.75rem] bg-bg-alt p-7 sm:p-10">
-            <p className="t-caption font-semibold text-fg-2">Leadership</p>
-            <ul className="mt-2 divide-y divide-line">
-              {leadership.map((l) => (
-                <li key={l.org} className="py-6 first:pt-2 last:pb-0">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="t-headline text-fg">{l.title}</h3>
-                    {l.dates && <span className="t-caption shrink-0 text-fg-2">{l.dates}</span>}
-                  </div>
-                  <p className="text-fg-2">{l.org}</p>
-                  <p className="mt-3 text-[0.9375rem] leading-[1.47] text-pretty text-fg-2">{l.text}</p>
+          <div className="a mt-12 lg:mt-20">
+            <h3 className="leader size-entry">{education.school}</h3>
+            <p className="t-strong mt-4">{education.degree}</p>
+            <p className="mt-2">{education.college}</p>
+            <p className="t-data mt-2">{education.graduation}</p>
+          </div>
+          <div className="b mt-10 lg:mt-20">
+            <h4 className="font-bold">Relevant coursework</h4>
+            <ul className="t-lead mt-2">
+              {education.coursework.map((c) => (
+                <li key={c}>
+                  {c}
+                  <div aria-hidden className="perforation my-1.5" />
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
+
+          {leadership.map((l) => (
+            <article key={l.org} className="tracks-row mt-14 lg:mt-20">
+              <div className="a">
+                <h3 className="leader size-entry text-balance">{l.title}</h3>
+                {l.dates && <p className="t-data mt-4">{l.dates}</p>}
+              </div>
+              <div className="b mt-5 max-w-[42rem] lg:mt-0">
+                <p className="t-strong">{l.org}</p>
+                <p className="mt-3 text-pretty">{l.text}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

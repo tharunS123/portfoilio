@@ -1,39 +1,43 @@
 import { profile } from "@/data/resume";
-import Reveal from "./Reveal";
+import ByteRow from "./ByteRow";
 import ContactNote from "./ContactNote";
-import { GitHub, LinkedIn } from "./icons";
+import FeedIn from "./FeedIn";
+import Strip from "./Strip";
 import Year from "./Year";
 
 export default function Contact() {
   return (
     <>
-      <section id="contact" className="band bg-bg-alt">
-        <Reveal className="shell flex flex-col items-center text-center">
-          <h2 className="t-display text-fg">Let’s talk.</h2>
-          <p className="t-lead mt-5 max-w-[34rem] text-pretty text-fg-2">
-            I’m looking for Summer 2027 internships and co-ops.
-          </p>
-        </Reveal>
-
-        <ContactNote email={profile.email} />
-
-        <div className="shell flex flex-col items-center text-center">
-          <p className="t-caption mt-3 text-fg-2 select-all">{profile.email}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              <GitHub size={17} />
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              <LinkedIn size={16} />
-              LinkedIn
-            </a>
-          </div>
+      <section id="contact" className="on-chassis overflow-x-clip pb-[clamp(4rem,8vw,7rem)]">
+        <div className="shell">
+          <ByteRow note char="C" className="py-[clamp(1.5rem,3.5vw,3rem)]" />
+          <FeedIn>
+            <Strip as="h2" size="hero">
+              Let’s talk
+            </Strip>
+          </FeedIn>
         </div>
+
+        <ContactNote email={profile.email}>
+          <p className="t-lead">I’m looking for Summer 2027 internships and co-ops.</p>
+          <p className="mt-5 text-[clamp(0.875rem,4.5vw,1.0625rem)] select-all">{profile.email}</p>
+          <ul className="mt-3 flex gap-6">
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </ContactNote>
       </section>
 
-      <footer className="bg-bg-alt">
-        <div className="shell t-caption flex flex-col gap-2 border-t border-line py-6 text-fg-2 sm:flex-row sm:justify-between">
+      <footer className="bg-chassis-deep text-legend-2">
+        <div className="shell t-small flex flex-col gap-1 py-6 sm:flex-row sm:justify-between">
           <p>
             © <Year /> {profile.name}
           </p>

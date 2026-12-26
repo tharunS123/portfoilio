@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import ProgressTape from "@/components/ProgressTape";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
@@ -11,7 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <ProgressTape />
       <main>
         <Hero />
         <Work />
