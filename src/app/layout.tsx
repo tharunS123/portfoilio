@@ -1,64 +1,43 @@
-import type { Metadata } from "next";
-import {
-  Archivo,
-  Bodoni_Moda,
-  Instrument_Sans,
-  JetBrains_Mono,
-  Shantell_Sans,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { profile } from "@/data/resume";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Apple devices render SF Pro from the system stack; Inter covers the rest.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const shantellSans = Shantell_Sans({
-  variable: "--font-shantell",
-  subsets: ["latin"],
-  display: "swap",
-});
+const description = `${profile.name}: ${profile.headline} ${profile.intro}`;
 
 export const metadata: Metadata = {
-  // Assumes the Vercel project is named `tharun`, which claims this URL.
-  // Change here if the project is named something else.
-  metadataBase: new URL("https://tharun.vercel.app"),
-  title: "Tharun Kumar Senthilkumar — Portfolio",
-  description:
-    "Portfolio of Tharun Kumar Senthilkumar — Full-Stack Developer, Data Science Researcher, CS @ Purdue University",
+  // The deployment GitHub lists as this repository's homepage.
+  metadataBase: new URL("https://portfoilio-dun.vercel.app"),
+  title: `${profile.name}`,
+  description,
   keywords: [
-    "Tharun Kumar",
+    "Tharun Kumar Senthilkumar",
     "Purdue",
     "Computer Science",
-    "Full Stack Developer",
+    "AI applications",
+    "RAG",
+    "Swift",
     "Portfolio",
   ],
   openGraph: {
-    title: "Tharun Kumar Senthilkumar — Portfolio",
-    description:
-      "Full-Stack Developer & Data Science Researcher at Purdue University",
+    title: profile.name,
+    description: profile.headline,
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -72,8 +51,18 @@ export default function RootLayout({
       // Next 16 no longer overrides scroll-behavior during navigation;
       // this opts back in so the anchor nav stays smooth.
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${bodoni.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${shantellSans.variable} antialiased`}
+      className={inter.variable}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Marks JS as running before first paint, so reveal-on-scroll only
+            hides content when it can also show it again. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body className="min-h-screen">{children}</body>
     </html>
   );
